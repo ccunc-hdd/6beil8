@@ -1,0 +1,1268 @@
+const { ref, computed, reactive, watch, onMounted, resolveComponent, resolveDirective, openBlock, createElementBlock, normalizeClass, createElementVNode, toDisplayString, createCommentVNode, withDirectives, createBlock, Fragment, createVNode, withKeys, withCtx, createTextVNode, unref, vShow  } = window.__HC_VUE__ || {};
+const { useRoute  } = window.__HC_VUE_ROUTER__ || {};
+
+const _export_sfc = (sfc, props) => {
+  const target = sfc.__vccOpts || sfc;
+  for (const [key, val] of props) {
+    target[key] = val;
+  }
+  return target;
+};
+
+const _hoisted_1 = {
+  key: 0,
+  class: "wb-header"
+};
+const _hoisted_2 = { class: "wb-header-bar" };
+const _hoisted_3 = { class: "wb-header-title-text" };
+const _hoisted_4 = { class: "wb-header-fields" };
+const _hoisted_5 = { class: "wb-info-item" };
+const _hoisted_6 = { class: "wb-info-value" };
+const _hoisted_7 = { class: "wb-info-item" };
+const _hoisted_8 = { class: "wb-info-value" };
+const _hoisted_9 = { class: "wb-info-item" };
+const _hoisted_10 = { class: "wb-info-value" };
+const _hoisted_11 = { class: "wb-body" };
+const _hoisted_12 = {
+  key: 0,
+  class: "wb-left-nav"
+};
+const _hoisted_13 = { class: "wb-content" };
+const _hoisted_14 = { class: "wb-tab-content" };
+const _hoisted_15 = { class: "wb-list-toolbar" };
+const _hoisted_16 = { class: "wb-query-row" };
+const _hoisted_17 = { class: "wb-query-item" };
+const _hoisted_18 = { class: "wb-query-item" };
+const _hoisted_19 = { class: "wb-btn-row" };
+const _hoisted_20 = { key: 1 };
+const _hoisted_21 = {
+  key: 0,
+  class: "wb-advanced-body"
+};
+const _hoisted_22 = { class: "wb-advanced-item" };
+const _hoisted_23 = { class: "wb-advanced-item" };
+const _hoisted_24 = { class: "wb-advanced-actions" };
+const workbenchName = '床位分配工作台';
+const mainTableName = 'lc_bed_alloc_6beil8';
+const mainModelId = '389415089154953216';
+
+const _sfc_main = {
+  __name: 'Page',
+  props: {
+  id: { type: [String, Number], default: undefined }
+},
+  setup(__props) {
+
+const ElMessage = new Proxy(function(){}, { apply(_t,_this,args){ const fn=(window.ElementPlus||{})["ElMessage"]; if(typeof fn==='function') return fn(...args); console.error('[lowcode] window.ElementPlus.ElMessage 未注入'); }, get(_t,prop){ const api=(window.ElementPlus||{})["ElMessage"]; const v=api&&api[prop]; return typeof v==='function'?v.bind(api):v; } });
+const ElMessageBox = new Proxy(function(){}, { apply(_t,_this,args){ const fn=(window.ElementPlus||{})["ElMessageBox"]; if(typeof fn==='function') return fn(...args); console.error('[lowcode] window.ElementPlus.ElMessageBox 未注入'); }, get(_t,prop){ const api=(window.ElementPlus||{})["ElMessageBox"]; const v=api&&api[prop]; return typeof v==='function'?v.bind(api):v; } });
+const { Grid  } = window.ElementPlusIconsVue || {};
+const request = (window.__HC_REQUEST__ || function(){ return Promise.reject(new Error("request not injected")); });
+const useMetadataStore = () => (window.__HC_STORES__ && window.__HC_STORES__["metadata"]) || { 
+                    actions: {}, 
+                    state: () => ({}),
+                    getCategoryTree: () => Promise.resolve([]),
+                    getDictAsync: () => Promise.resolve([])
+                };
+// --- Browser Console & Prototype Safeguards ---
+(function() {
+  // Safeguard v-charts Vue 2 properties in Vue 3
+  if (typeof Object !== 'undefined' && !Object.prototype.hasOwnProperty('_watchers')) {
+    try {
+      Object.defineProperty(Object.prototype, '_watchers', {
+        get() { return []; },
+        configurable: true
+      });
+    } catch (e) {}
+  }
+
+  const patchConsole = (method) => {
+    const original = console[method];
+    if (!original) return;
+    console[method] = function(...args) {
+      const safeArgs = args.map(arg => {
+        if (arg && typeof arg === 'object') {
+          try {
+            String(arg);
+            return arg;
+          } catch (e) {
+            return '[Unconvertible Object]';
+          }
+        }
+        return arg;
+      });
+      try {
+        original.apply(console, safeArgs);
+      } catch (err) {}
+    };
+  };
+  patchConsole('warn');
+  patchConsole('error');
+})();
+
+
+const SELECT_TYPES = ['select', 'cascader', 'checkbox', 'radio', 'tree-select', 'transfer', 'checkbox-group', 'select-multiple'];
+const props = __props;
+const route = useRoute();
+const metadataStore = useMetadataStore();
+const appId = ref(sessionStorage.getItem('App-Id'));
+const currentId = computed(() => props.id ?? route.query?.id ?? route.query?.mainId ?? route.params?.id);
+const modelPerms = reactive({});
+const formModes = reactive({});
+const queryNode = computed(() => {
+  const q = route.query || {};
+  const raw = q.node || q.panel || q.menu || '';
+  return Array.isArray(raw) ? String(raw[0] || '') : String(raw || '')
+});
+const soloMode = computed(() => {
+  const q = route.query || {};
+  const raw = q.only ?? q.solo ?? q.embed;
+  const v = Array.isArray(raw) ? raw[0] : raw;
+  return v === true || v === 1 || v === '1' || v === 'true'
+});
+const activeNode = ref("lc_dorm_bed_6beil8");
+
+const mainRecord = ref({});
+const mainForm = ref({});
+ref(false);
+const selectedLeftId = ref(null);
+reactive({});
+const subState = reactive({});
+const subSelection = reactive({});
+ref([]);
+ref(false);
+ref(0);
+ref(1);
+const rightRows = ref([]);
+ref(false);
+const rightTotal = ref(0);
+ref(1);
+const leftDetailForm = ref({});
+ref(false);
+const singleDetailForm = ref({});
+ref(false);
+const formOpen = ref(false);
+const formTitle = ref('');
+const formMode = ref('add');
+const formId = ref(null);
+const formTableName = ref('');
+const formExtra = ref({});
+const advancedVisible = ref(false);
+const advancedTable = ref('');
+
+const headerTitle = computed(() => {
+  const v = cellText("lc_bed_alloc_6beil8", "alloc_no", "input", mainRecord.value);
+  if (v !== null && v !== undefined && v !== '' && v !== '—') return v
+  return workbenchName
+});
+
+const fieldOptions = reactive({});
+function subOf(key) {
+  const k = String(key || '');
+  if (k === "lc_dorm_bed_6beil8" || k === "宿舍床位" || k === "389415088550973440") return { tableName: "lc_dorm_bed_6beil8", moduleName: "宿舍床位", id: "389415088550973440", oneToOne: false, listServiceCode: "api_wb_389415265944866816_list_lc_dorm_bed_6beil8", linkMode: "relation", relateFieldName: "beds", fkColumnName: "" }
+  return null
+}
+
+function isKnownNode(key) {
+  const k = String(key || '');
+  if (!k) return false
+  if (k === 'main' || k === 'lr_panel' || k === 'single_sub') return true
+  return !!subOf(k)
+}
+
+function cellText(tableName, columnName, componentType, record) {
+  if (!record) return '—'
+  const raw = record[columnName];
+  if (raw === null || raw === undefined || raw === '') return '—'
+  if (SELECT_TYPES.includes(componentType)) {
+    const label = getLabel(fieldOptions[String(tableName) + '.' + String(columnName)] || [], raw);
+    return label == null || label === '' ? formatValue(raw) : label
+  }
+  return formatValue(raw)
+}
+
+function emptyPerm() {
+  return { loaded: false, canView: 0, canAdd: 0, canEdit: 0, canDelete: 0, canImport: 0, canExport: 0 }
+}
+
+function hasPerm(tableName, key) {
+  if (!tableName) return false
+  const p = modelPerms[tableName];
+  return !!(p && p.loaded && Number(p[key]) === 1)
+}
+
+async function loadPermForModel(modelId, tableName) {
+  if (!modelId || !tableName) return
+  if (!modelPerms[tableName]) modelPerms[tableName] = emptyPerm();
+  try {
+    const res = await request({
+      url: '/lowCode/modelRole/currentUserInfo/' + modelId,
+      method: 'get'
+    });
+    if (res.code === 200 && res.data) {
+      const p = modelPerms[tableName]
+      ;['canView', 'canAdd', 'canEdit', 'canDelete', 'canImport', 'canExport'].forEach(k => {
+        if (res.data[k] !== undefined && res.data[k] !== null) {
+          p[k] = Number(res.data[k]) === 1 ? 1 : 0;
+        }
+      });
+      if (res.data.canList != null && res.data.canView == null) {
+        p.canView = Number(res.data.canList) === 1 ? 1 : 0;
+      }
+    }
+  } catch (e) {
+    console.error('加载模块权限失败:', e);
+  } finally {
+    modelPerms[tableName].loaded = true;
+  }
+}
+
+async function loadAllModelPermissions() {
+  await Promise.all([
+    loadPermForModel(mainModelId, mainTableName),
+    loadPermForModel("389415088550973440", "lc_dorm_bed_6beil8")
+  ]);
+}
+
+async function loadAllFieldOptions() {
+  try {
+    const data = await metadataStore.getCategoryTree("lc_bed_alloc_6beil8_alloc_status", appId.value);
+    fieldOptions["lc_bed_alloc_6beil8.alloc_status"] = ['select', 'radio', 'checkbox', 'checkbox-group', 'transfer', 'select-multiple'].includes("select")
+      ? ((data && data.length > 0 && data[0].children) ? data[0].children : (data || []))
+      : (data || []);
+  } catch (e) {
+    fieldOptions["lc_bed_alloc_6beil8.alloc_status"] = [];
+  }
+  try {
+    const data = await metadataStore.getCategoryTree("lc_dorm_bed_6beil8_bed_type", appId.value);
+    fieldOptions["lc_dorm_bed_6beil8.bed_type"] = ['select', 'radio', 'checkbox', 'checkbox-group', 'transfer', 'select-multiple'].includes("select")
+      ? ((data && data.length > 0 && data[0].children) ? data[0].children : (data || []))
+      : (data || []);
+  } catch (e) {
+    fieldOptions["lc_dorm_bed_6beil8.bed_type"] = [];
+  }
+  try {
+    const data = await metadataStore.getCategoryTree("lc_dorm_bed_6beil8_bed_status", appId.value);
+    fieldOptions["lc_dorm_bed_6beil8.bed_status"] = ['select', 'radio', 'checkbox', 'checkbox-group', 'transfer', 'select-multiple'].includes("select")
+      ? ((data && data.length > 0 && data[0].children) ? data[0].children : (data || []))
+      : (data || []);
+  } catch (e) {
+    fieldOptions["lc_dorm_bed_6beil8.bed_status"] = [];
+  }
+  await loadOneToOneFormOptions();
+}
+
+async function loadOneToOneFormOptions() {
+  // no pc-form select fields
+}
+
+function normalizeLoadedForm(tableName, row) {
+  const form = { ...(row || {}) };
+  // no switch/upload fields
+  return form
+}
+
+function getLabel(options, value) {
+  if (!options || options.length === 0 || value === undefined || value === null || value === '') return value
+  let valArr = value;
+  if (typeof value === 'string' && value.startsWith('[') && value.endsWith(']')) {
+    try { valArr = JSON.parse(value); } catch (e) { valArr = value; }
+  }
+  const getValueLabel = (val) => {
+    const stack = [...options];
+    while (stack.length > 0) {
+      const node = stack.pop();
+      if (!node || typeof node !== 'object') continue
+      if (String(node.id ?? node.value) === String(val)) return node.name || node.label
+      if (Array.isArray(node.children) && node.children.length > 0) {
+        for (const child of node.children) {
+          if (child != null) stack.push(child);
+        }
+      }
+    }
+    return val
+  };
+  if (Array.isArray(valArr)) return valArr.map(v => getValueLabel(v)).join(', ')
+  return getValueLabel(valArr)
+}
+
+subState["lc_dorm_bed_6beil8"] = { rows: [], total: 0, page: 1, pageSize: 10, loading: false, saving: false, form: {}, query: {} };
+subSelection["lc_dorm_bed_6beil8"] = [];
+
+function selectNavNode(key) {
+  const next = resolveNodeKey(key);
+  activeNode.value = next;
+  refreshActivePanel();
+}
+
+function resolveNodeKey(raw) {
+  if (!raw && raw !== 0) return defaultNodeKey()
+  const key = String(raw);
+  const sub = subOf(key);
+  if (sub) return sub.tableName
+  if (key === 'main') return 'main'
+  return defaultNodeKey()
+}
+
+function defaultNodeKey() {
+  return "lc_dorm_bed_6beil8"
+}
+
+function applyRouteNode() {
+  const raw = queryNode.value;
+  if (!raw) {
+    activeNode.value = defaultNodeKey();
+    refreshActivePanel();
+    return
+  }
+  selectNavNode(raw);
+}
+
+function formatValue(v) {
+  if (v === null || v === undefined || v === '') return '—'
+  if (typeof v === 'object') { try { return JSON.stringify(v) } catch (e) { return String(v) } }
+  return v
+}
+
+function buildRelateQuery(linkMode, fkColumn, relateField, parentId, parentTable) {
+  // 无父级或无有效关联条件时，返回不可能命中的条件，禁止查全表
+  const empty = { id: -1 };
+  if (!parentId) return empty
+  if (linkMode === 'fk' && fkColumn) {
+    return { [fkColumn]: parentId }
+  }
+  // relation：走中间表（bind 只写中间表，不能靠父行字段拼 id）
+  if (linkMode === 'relation' && relateField && parentTable) {
+    return {
+      relateMainTable: parentTable,
+      relateMainId: parentId,
+      relateFieldName: relateField
+    }
+  }
+  return empty
+}
+
+/** 专用列表数据服务参数：mainId + 查询条件（不再走默认 /lowCode/data 列表） */
+function buildListServiceParams(mainId, query) {
+  if (!mainId) return null
+  return { mainId, ...cleanQuery(query) }
+}
+
+/** 解析数据服务列表结果：AjaxResult.data 内为 TableDataInfo，兼容顶层 rows */
+function normalizeServiceListResult(res) {
+  if (!res) return { rows: [], total: 0 }
+  let payload = res;
+  if (res.data != null && (Array.isArray(res.data) || Array.isArray(res.data.rows) || res.data.total != null)) {
+    payload = res.data;
+  }
+  let rows = [];
+  if (Array.isArray(payload)) {
+    rows = payload;
+  } else if (Array.isArray(payload?.rows)) {
+    rows = payload.rows;
+  } else if (Array.isArray(res.rows)) {
+    rows = res.rows;
+  }
+  rows = rows.filter(r => r != null);
+  const total = Array.isArray(payload)
+    ? rows.length
+    : (Number(payload?.total ?? res.total) || rows.length || 0);
+  return { rows, total }
+}
+
+async function fetchListByService(serviceCode, params, page, pageSize) {
+  if (!serviceCode) {
+    console.warn('缺少 listServiceCode，跳过默认全表查询');
+    return { rows: [], total: 0 }
+  }
+  if (!params || params.mainId == null || params.mainId === '') {
+    return { rows: [], total: 0 }
+  }
+  const res = await request({
+    url: '/api/lc/data-service/' + serviceCode,
+    method: 'get',
+    params: { ...params, pageNum: page, pageSize }
+  });
+  if (res.code !== 200) throw new Error(res.msg || '查询失败')
+  return normalizeServiceListResult(res)
+}
+
+async function fetchList(tableName, params, page, pageSize) {
+  const res = await request({
+    url: '/lowCode/data/' + tableName + '/list',
+    method: 'get',
+    params: { ...(params || {}), pageNum: page, pageSize }
+  });
+  if (res.code !== 200) throw new Error(res.msg || '查询失败')
+  return { rows: res.rows || [], total: res.total || 0 }
+}
+
+async function loadMainRecord() {
+  if (!currentId.value) {
+    mainRecord.value = {};
+    mainForm.value = {};
+    return
+  }
+  try {
+    const res = await request({ url: '/lowCode/data/' + mainTableName + '/' + currentId.value, method: 'get' });
+    if (res.code === 200 && res.data) {
+      mainRecord.value = res.data;
+      mainForm.value = normalizeLoadedForm(mainTableName, res.data);
+    }
+  } catch (e) { console.error(e); }
+}
+
+function cleanQuery(query) {
+  const out = {};
+  Object.keys(query || {}).forEach(k => {
+    const v = query[k];
+    if (v !== undefined && v !== null && v !== '') out[k] = v;
+  });
+  return out
+}
+
+function asSub(tableName) {
+  return subOf(tableName)
+}
+
+async function loadSubList(tableName) {
+  const sub = asSub(tableName);
+  if (!sub?.tableName) return
+  const state = subState[sub.tableName];
+  if (!state) return
+  if (!currentId.value) {
+    state.rows = [];
+    state.total = 0;
+    return
+  }
+  state.loading = true;
+  try {
+    // 子模块列表必须按关联主模块过滤，只走专用数据服务，禁止 /lowCode/data/.../list
+    const data = await fetchListByService(sub.listServiceCode, buildListServiceParams(currentId.value, state.query), state.page, state.pageSize);
+    state.rows = data.rows;
+    state.total = data.total;
+  } catch (e) {
+    console.error(e);
+    state.rows = [];
+    state.total = 0;
+  } finally { state.loading = false; }
+}
+
+async function loadSubForm(tableName) {
+  const sub = asSub(tableName);
+  if (!sub?.tableName) return
+  const state = subState[sub.tableName];
+  if (!state) return
+  if (!currentId.value) {
+    state.form = normalizeLoadedForm(sub.tableName, {});
+    return
+  }
+  state.loading = true;
+  try {
+    if (sub.linkMode === 'relation' && sub.relateFieldName) {
+      const relRes = await request({
+        url: '/lowCode/data/' + mainTableName + '/' + currentId.value + '/relations/' + sub.relateFieldName,
+        method: 'get'
+      });
+      const relateId = (relRes.code === 200 && Array.isArray(relRes.data) && relRes.data[0])
+        ? (relRes.data[0].relateId || relRes.data[0].relate_id)
+        : null;
+      if (!relateId) {
+        state.form = normalizeLoadedForm(sub.tableName, {});
+        return
+      }
+      const res = await request({ url: '/lowCode/data/' + sub.tableName + '/' + relateId, method: 'get' });
+      state.form = normalizeLoadedForm(sub.tableName, (res.code === 200 && res.data) ? res.data : {});
+      return
+    }
+    const params = buildRelateQuery(sub.linkMode, sub.fkColumnName, sub.relateFieldName, currentId.value, mainTableName);
+    const data = await fetchList(sub.tableName, params, 1, 1);
+    state.form = normalizeLoadedForm(sub.tableName, data.rows[0] || {});
+  } catch (e) {
+    console.error(e);
+    state.form = normalizeLoadedForm(sub.tableName, {});
+  } finally { state.loading = false; }
+}
+
+async function loadSubPanel(tableName) {
+  const sub = asSub(tableName);
+  if (!sub?.tableName) return
+  if (!subState[sub.tableName]) {
+    subState[sub.tableName] = {
+      rows: [], total: 0, page: 1, pageSize: 10, loading: false, saving: false,
+      form: {}, query: {}
+    };
+    subSelection[sub.tableName] = [];
+  }
+  formModes[sub.tableName] = 'view';
+  if (sub.oneToOne) await loadSubForm(sub.tableName);
+  else await loadSubList(sub.tableName);
+}
+
+function runSubQuery(tableName) {
+  const sub = asSub(tableName);
+  if (!sub) return
+  const state = subState[sub.tableName];
+  if (state) state.page = 1;
+  loadSubList(sub.tableName);
+}
+
+function resetSubQuery(tableName) {
+  const sub = asSub(tableName);
+  if (!sub) return
+  const state = subState[sub.tableName];
+  if (state) {
+    state.query = {};
+    state.page = 1;
+  }
+  loadSubList(sub.tableName);
+}
+
+function openAdvancedQuery(tableName) {
+  advancedTable.value = tableName;
+  advancedVisible.value = true;
+}
+
+function onSubSelectionChange(tableName, rows) {
+  subSelection[tableName] = rows || [];
+}
+
+function hasSingleSelection(tableName) {
+  return (subSelection[tableName] || []).length === 1
+}
+
+function hasSelection(tableName) {
+  return (subSelection[tableName] || []).length > 0
+}
+
+async function removeSelected(tableName) {
+  const sub = asSub(tableName);
+  if (!sub?.tableName) return
+  if (!hasPerm(sub.tableName, 'canDelete')) {
+    ElMessage.warning('没有删除权限');
+    return
+  }
+  const rows = subSelection[sub.tableName] || [];
+  if (!rows.length) {
+    ElMessage.warning('请选择要删除的数据');
+    return
+  }
+  const ids = rows.map(r => r.id).filter(Boolean);
+  if (!ids.length) return
+  try {
+    await ElMessageBox.confirm('确认删除选中的 ' + ids.length + ' 条记录？', '提示', { type: 'warning' });
+    const res = await request({ url: '/lowCode/data/' + sub.tableName + '/' + ids.join(','), method: 'delete' });
+    if (res.code === 200) {
+      ElMessage.success('删除成功');
+      subSelection[sub.tableName] = [];
+      await loadSubList(sub.tableName);
+    }
+  } catch (e) {
+    if (e !== 'cancel') console.error(e);
+  }
+}
+
+function editSelected(tableName) {
+  const row = (subSelection[tableName] || [])[0];
+  if (!row) return
+  openEditor('sub', row, tableName, 'edit');
+}
+
+function viewSelected(tableName) {
+  const row = (subSelection[tableName] || [])[0];
+  if (!row) return
+  openEditor('sub', row, tableName, 'view');
+}
+
+function exportSubList(tableName) {
+  const sub = asSub(tableName);
+  if (!sub?.tableName) return
+  if (!hasPerm(sub.tableName, 'canExport')) {
+    ElMessage.warning('没有导出权限');
+    return
+  }
+  if (!sub.listServiceCode || !currentId.value) {
+    ElMessage.warning('暂无可导出的关联数据');
+    return
+  }
+  const state = subState[sub.tableName];
+  const params = new URLSearchParams({
+    ...buildListServiceParams(currentId.value, state?.query),
+    pageNum: 1,
+    pageSize: 10000
+  });
+  window.open('/api/lc/data-service/' + sub.listServiceCode + '?' + params.toString(), '_blank');
+}
+
+async function openDetailView(tableName, row) {
+  if (!row?.id) return
+  const sub = subOf(tableName);
+  if (sub) {
+    openEditor('sub', row, sub.tableName, 'view');
+    return
+  }
+  ElMessage.warning('没有查看权限');
+}
+
+async function loadLeftList() {
+  return
+}
+
+async function loadRightList() {
+  {
+    rightRows.value = [];
+    rightTotal.value = 0;
+    return
+  }
+}
+
+async function loadLeftDetail() {
+  if (!selectedLeftId.value || true) {
+    leftDetailForm.value = {};
+    return
+  }
+}
+
+async function loadSingleDetail() {
+  if (!selectedLeftId.value || true) {
+    singleDetailForm.value = {};
+    return
+  }
+}
+
+function openEditor(mode, row, tableNameArg, pageMode) {
+  let tableName = '';
+  let title = '编辑';
+  const extra = { _panelMode: mode };
+  const sub = subOf(tableNameArg) ;
+  if (sub) {
+    tableName = sub.tableName;
+    title = (row ? '修改' : '新增') + (sub.moduleName || '');
+    extra._subTableName = sub.tableName;
+    if (!row && currentId.value) {
+      if (sub.linkMode === 'fk' && sub.fkColumnName) {
+        extra._fkColumn = sub.fkColumnName;
+        extra._fkValue = currentId.value;
+      } else if (sub.linkMode === 'relation' && sub.relateFieldName) {
+        extra._relateMainTable = mainTableName;
+        extra._relateMainId = currentId.value;
+        extra._relateFieldName = sub.relateFieldName;
+      } else if (sub.linkMode === 'reverse' && sub.relateFieldName) {
+        extra._reverseFieldName = sub.relateFieldName;
+        extra._reverseRelateTable = mainTableName;
+        extra._reverseRelateId = currentId.value;
+      }
+    }
+  }
+  if (!tableName) {
+    ElMessage.warning('未配置目标模块');
+    return
+  }
+  if (!currentId.value) {
+    ElMessage.warning('请先选择主数据');
+    return
+  }
+  const resolvedMode = pageMode || (row?.id ? 'edit' : 'add');
+  if (resolvedMode === 'view') {
+    if (!hasPerm(tableName, 'canView')) {
+      ElMessage.warning('没有查看权限');
+      return
+    }
+    title = '查看' + (title.replace(/^(修改|新增)/, '') || '');
+  } else if (resolvedMode === 'edit') {
+    if (!hasPerm(tableName, 'canEdit')) {
+      ElMessage.warning('没有修改权限');
+      return
+    }
+  } else if (!hasPerm(tableName, 'canAdd')) {
+    ElMessage.warning('没有新增权限');
+    return
+  }
+  formTableName.value = tableName;
+  formMode.value = resolvedMode;
+  formId.value = row?.id || null;
+  formTitle.value = title;
+  formExtra.value = extra;
+  formOpen.value = true;
+}
+
+function getFormPath() {
+  if (!formTableName.value) return ''
+  const path = '/dynamic/' + formTableName.value + '/form';
+  const aid = sessionStorage.getItem('App-Id');
+  return aid ? ('/app/' + aid + path) : path
+}
+
+function handleFormSwitchMode(mode, id) {
+  formMode.value = mode;
+  if (id) formId.value = id;
+}
+
+async function reloadAfterForm(extra) {
+  const ctx = extra || formExtra.value || {};
+  if (ctx._panelMode === 'sub' && ctx._subTableName) {
+    const sub = subOf(ctx._subTableName);
+    if (sub) await loadSubPanel(sub.tableName);
+  } else if (ctx._panelMode === 'left') {
+    await loadLeftList();
+  } else if (ctx._panelMode === 'right') {
+    await loadRightList();
+  }
+}
+
+async function handleFormSuccess(entryId) {
+  const extra = formExtra.value || {};
+  const tableName = formTableName.value;
+  const wasAdd = formMode.value === 'add';
+  formOpen.value = false;
+  if (wasAdd && entryId) {
+    // relation：写入父模块关联（子→孙 时父=子模块；主→子 时父=主模块）
+    if (extra._relateMainTable && extra._relateMainId && extra._relateFieldName) {
+      try {
+        await request({
+          url: '/lowCode/data/relations/bind',
+          method: 'post',
+          data: {
+            mainTable: extra._relateMainTable,
+            mainId: extra._relateMainId,
+            fieldName: extra._relateFieldName,
+            relateTable: tableName,
+            relateIds: [entryId]
+          }
+        });
+      } catch (e) {
+        console.error('绑定关联失败:', e);
+      }
+    }
+    // 反向：相关字段在子表，中间表 main=新建子记录，relate=当前父记录
+    if (extra._reverseFieldName && extra._reverseRelateTable && extra._reverseRelateId) {
+      try {
+        await request({
+          url: '/lowCode/data/relations/bind',
+          method: 'post',
+          data: {
+            mainTable: tableName,
+            mainId: entryId,
+            fieldName: extra._reverseFieldName,
+            relateTable: extra._reverseRelateTable,
+            relateIds: [extra._reverseRelateId]
+          }
+        });
+      } catch (e) {
+        console.error('绑定反向关联失败:', e);
+      }
+    }
+    // fk：回写子/孙表外键列
+    if (extra._fkColumn && extra._fkValue) {
+      try {
+        await request({
+          url: '/lowCode/data/' + tableName + '/' + entryId,
+          method: 'put',
+          data: { id: entryId, [extra._fkColumn]: extra._fkValue }
+        });
+      } catch (e) {
+        console.error('回写外键失败:', e);
+      }
+    }
+  }
+  // 绑到主表时刷新主记录；绑到左侧子表时刷新右侧孙列表（走中间表查询）
+  if (extra._relateMainTable && String(extra._relateMainTable) === String(mainTableName)) {
+    await loadMainRecord();
+  }
+  await reloadAfterForm(extra);
+}
+
+async function handleFormDialogClose() {
+  await reloadAfterForm(formExtra.value);
+}
+
+async function removeRow(tableName, id, reloadFn) {
+  if (!id) return
+  if (!hasPerm(tableName, 'canDelete')) {
+    ElMessage.warning('没有删除权限');
+    return
+  }
+  try {
+    await ElMessageBox.confirm('确认删除该记录？', '提示', { type: 'warning' });
+    const res = await request({ url: '/lowCode/data/' + tableName + '/' + id, method: 'delete' });
+    if (res.code === 200) {
+      ElMessage.success('删除成功');
+      if (typeof reloadFn === 'function') await reloadFn();
+    }
+  } catch (e) {
+    if (e !== 'cancel') console.error(e);
+  }
+}
+
+function refreshActivePanel() {
+  const key = String(activeNode.value || '');
+  if (!key || key === 'main') return
+  if (key === 'lr_panel') {
+    loadLeftList();
+    if (selectedLeftId.value) {
+      loadLeftDetail();
+    }
+    return
+  }
+  if (key === 'single_sub') {
+    loadLeftList();
+    if (selectedLeftId.value) loadSingleDetail();
+    return
+  }
+  const sub = subOf(key);
+  if (sub) loadSubPanel(sub.tableName);
+}
+
+watch(currentId, async () => {
+  selectedLeftId.value = null;
+  await loadMainRecord();
+  refreshActivePanel();
+});
+
+watch(queryNode, () => {
+  applyRouteNode();
+});
+
+onMounted(async () => {
+  // no groups
+  await loadAllModelPermissions();
+  await loadAllFieldOptions();
+  await loadMainRecord();
+  applyRouteNode();
+  refreshActivePanel();
+});
+
+return (_ctx, _cache) => {
+  const _component_el_empty = resolveComponent("el-empty");
+  const _component_el_input = resolveComponent("el-input");
+  const _component_el_option = resolveComponent("el-option");
+  const _component_el_select = resolveComponent("el-select");
+  const _component_el_button = resolveComponent("el-button");
+  const _component_el_table_column = resolveComponent("el-table-column");
+  const _component_el_table = resolveComponent("el-table");
+  const _component_el_pagination = resolveComponent("el-pagination");
+  const _component_el_drawer = resolveComponent("el-drawer");
+  const _component_dynamic_renderer = resolveComponent("dynamic-renderer");
+  const _component_el_dialog = resolveComponent("el-dialog");
+  const _directive_loading = resolveDirective("loading");
+
+  return (openBlock(), createElementBlock("div", {
+    class: normalizeClass(["wb-detail", { 'wb-solo': soloMode.value }])
+  }, [
+    (!soloMode.value)
+      ? (openBlock(), createElementBlock("div", _hoisted_1, [
+          createElementVNode("div", _hoisted_2, [
+            createElementVNode("div", _hoisted_3, toDisplayString(headerTitle.value), 1),
+            createElementVNode("div", _hoisted_4, [
+              createElementVNode("div", _hoisted_5, [
+                _cache[22] || (_cache[22] = createElementVNode("span", { class: "wb-info-label" }, "分配批次：", -1)),
+                createElementVNode("span", _hoisted_6, toDisplayString(cellText("lc_bed_alloc_6beil8", "alloc_batch", "input", mainRecord.value)), 1)
+              ]),
+              createElementVNode("div", _hoisted_7, [
+                _cache[23] || (_cache[23] = createElementVNode("span", { class: "wb-info-label" }, "分配床位数：", -1)),
+                createElementVNode("span", _hoisted_8, toDisplayString(cellText("lc_bed_alloc_6beil8", "bed_count", "input-number", mainRecord.value)), 1)
+              ]),
+              createElementVNode("div", _hoisted_9, [
+                _cache[24] || (_cache[24] = createElementVNode("span", { class: "wb-info-label" }, "分配状态：", -1)),
+                createElementVNode("span", _hoisted_10, toDisplayString(cellText("lc_bed_alloc_6beil8", "alloc_status", "select", mainRecord.value)), 1)
+              ])
+            ])
+          ])
+        ]))
+      : createCommentVNode("", true),
+    createElementVNode("div", _hoisted_11, [
+      (!soloMode.value)
+        ? (openBlock(), createElementBlock("div", _hoisted_12, [
+            createElementVNode("div", {
+              class: normalizeClass(["wb-nav-item", { active: activeNode.value === 'lc_dorm_bed_6beil8' }]),
+              onClick: _cache[0] || (_cache[0] = $event => (selectNavNode('lc_dorm_bed_6beil8')))
+            }, [...(_cache[25] || (_cache[25] = [
+              createElementVNode("span", null, "宿舍床位", -1)
+            ]))], 2)
+          ]))
+        : createCommentVNode("", true),
+      createElementVNode("div", _hoisted_13, [
+        withDirectives(createElementVNode("div", _hoisted_14, [
+          (!currentId.value)
+            ? (openBlock(), createBlock(_component_el_empty, {
+                key: 0,
+                description: "请先选择一条主数据",
+                "image-size": 72
+              }))
+            : (openBlock(), createElementBlock(Fragment, { key: 1 }, [
+                createElementVNode("div", _hoisted_15, [
+                  createElementVNode("div", _hoisted_16, [
+                    createElementVNode("div", _hoisted_17, [
+                      createVNode(_component_el_input, {
+                        modelValue: subState['lc_dorm_bed_6beil8'].query['bed_no'],
+                        "onUpdate:modelValue": _cache[1] || (_cache[1] = $event => ((subState['lc_dorm_bed_6beil8'].query['bed_no']) = $event)),
+                        clearable: "",
+                        placeholder: "请输入床位号",
+                        onKeyup: _cache[2] || (_cache[2] = withKeys($event => (runSubQuery('lc_dorm_bed_6beil8')), ["enter"]))
+                      }, null, 8, ["modelValue"])
+                    ]),
+                    createElementVNode("div", _hoisted_18, [
+                      createVNode(_component_el_select, {
+                        modelValue: subState['lc_dorm_bed_6beil8'].query['bed_status'],
+                        "onUpdate:modelValue": _cache[3] || (_cache[3] = $event => ((subState['lc_dorm_bed_6beil8'].query['bed_status']) = $event)),
+                        clearable: "",
+                        placeholder: "请选择床位状态",
+                        style: {"width":"100%"}
+                      }, {
+                        default: withCtx(() => [
+                          createVNode(_component_el_option, {
+                            label: "全部",
+                            value: ""
+                          })
+                        ]),
+                        _: 1
+                      }, 8, ["modelValue"])
+                    ])
+                  ]),
+                  createElementVNode("div", _hoisted_19, [
+                    createVNode(_component_el_button, {
+                      type: "primary",
+                      icon: "Search",
+                      onClick: _cache[4] || (_cache[4] = $event => (runSubQuery('lc_dorm_bed_6beil8')))
+                    }, {
+                      default: withCtx(() => [...(_cache[26] || (_cache[26] = [
+                        createTextVNode("查询", -1)
+                      ]))]),
+                      _: 1
+                    }),
+                    createVNode(_component_el_button, {
+                      icon: "Refresh",
+                      onClick: _cache[5] || (_cache[5] = $event => (resetSubQuery('lc_dorm_bed_6beil8')))
+                    }, {
+                      default: withCtx(() => [...(_cache[27] || (_cache[27] = [
+                        createTextVNode("重置", -1)
+                      ]))]),
+                      _: 1
+                    }),
+                    createVNode(_component_el_button, {
+                      icon: "Operation",
+                      onClick: _cache[6] || (_cache[6] = $event => (openAdvancedQuery('lc_dorm_bed_6beil8')))
+                    }, {
+                      default: withCtx(() => [...(_cache[28] || (_cache[28] = [
+                        createTextVNode("高级查询", -1)
+                      ]))]),
+                      _: 1
+                    }),
+                    (modelPerms['lc_dorm_bed_6beil8']?.canAdd === 1)
+                      ? (openBlock(), createBlock(_component_el_button, {
+                          key: 0,
+                          type: "primary",
+                          plain: "",
+                          icon: "Plus",
+                          onClick: _cache[7] || (_cache[7] = $event => (openEditor('sub', null, 'lc_dorm_bed_6beil8')))
+                        }, {
+                          default: withCtx(() => [...(_cache[29] || (_cache[29] = [
+                            createTextVNode("添加", -1)
+                          ]))]),
+                          _: 1
+                        }))
+                      : createCommentVNode("", true),
+                    (modelPerms['lc_dorm_bed_6beil8']?.canEdit === 1)
+                      ? (openBlock(), createBlock(_component_el_button, {
+                          key: 1,
+                          plain: "",
+                          icon: "Edit",
+                          disabled: !hasSingleSelection('lc_dorm_bed_6beil8'),
+                          onClick: _cache[8] || (_cache[8] = $event => (editSelected('lc_dorm_bed_6beil8')))
+                        }, {
+                          default: withCtx(() => [...(_cache[30] || (_cache[30] = [
+                            createTextVNode("修改", -1)
+                          ]))]),
+                          _: 1
+                        }, 8, ["disabled"]))
+                      : createCommentVNode("", true),
+                    (modelPerms['lc_dorm_bed_6beil8']?.canDelete === 1)
+                      ? (openBlock(), createBlock(_component_el_button, {
+                          key: 2,
+                          type: "danger",
+                          plain: "",
+                          icon: "Delete",
+                          disabled: !hasSelection('lc_dorm_bed_6beil8'),
+                          onClick: _cache[9] || (_cache[9] = $event => (removeSelected('lc_dorm_bed_6beil8')))
+                        }, {
+                          default: withCtx(() => [...(_cache[31] || (_cache[31] = [
+                            createTextVNode("删除", -1)
+                          ]))]),
+                          _: 1
+                        }, 8, ["disabled"]))
+                      : createCommentVNode("", true),
+                    (modelPerms['lc_dorm_bed_6beil8']?.canView === 1)
+                      ? (openBlock(), createBlock(_component_el_button, {
+                          key: 3,
+                          plain: "",
+                          icon: "View",
+                          disabled: !hasSingleSelection('lc_dorm_bed_6beil8'),
+                          onClick: _cache[10] || (_cache[10] = $event => (viewSelected('lc_dorm_bed_6beil8')))
+                        }, {
+                          default: withCtx(() => [...(_cache[32] || (_cache[32] = [
+                            createTextVNode("查看", -1)
+                          ]))]),
+                          _: 1
+                        }, 8, ["disabled"]))
+                      : createCommentVNode("", true),
+                    (modelPerms['lc_dorm_bed_6beil8']?.canImport === 1)
+                      ? (openBlock(), createBlock(_component_el_button, {
+                          key: 4,
+                          plain: "",
+                          icon: "Upload",
+                          onClick: _cache[11] || (_cache[11] = $event => (unref(ElMessage).info('请在模块列表页使用导入')))
+                        }, {
+                          default: withCtx(() => [...(_cache[33] || (_cache[33] = [
+                            createTextVNode("导入", -1)
+                          ]))]),
+                          _: 1
+                        }))
+                      : createCommentVNode("", true),
+                    (modelPerms['lc_dorm_bed_6beil8']?.canExport === 1)
+                      ? (openBlock(), createBlock(_component_el_button, {
+                          key: 5,
+                          plain: "",
+                          icon: "Download",
+                          onClick: _cache[12] || (_cache[12] = $event => (exportSubList('lc_dorm_bed_6beil8')))
+                        }, {
+                          default: withCtx(() => [...(_cache[34] || (_cache[34] = [
+                            createTextVNode("导出", -1)
+                          ]))]),
+                          _: 1
+                        }))
+                      : createCommentVNode("", true)
+                  ])
+                ]),
+                withDirectives((openBlock(), createBlock(_component_el_table, {
+                  data: subState['lc_dorm_bed_6beil8']?.rows || [],
+                  style: {"width":"100%"},
+                  border: "",
+                  onSelectionChange: _cache[13] || (_cache[13] = rows => onSubSelectionChange('lc_dorm_bed_6beil8', rows))
+                }, {
+                  default: withCtx(() => [
+                    createVNode(_component_el_table_column, {
+                      type: "selection",
+                      width: "48",
+                      align: "center"
+                    }),
+                    createVNode(_component_el_table_column, {
+                      type: "index",
+                      label: "序号",
+                      width: "55",
+                      align: "center"
+                    }),
+                    createVNode(_component_el_table_column, {
+                      label: "床位号",
+                      "min-width": "120",
+                      "show-overflow-tooltip": ""
+                    }, {
+                      default: withCtx(({ row }) => [
+                        (modelPerms['lc_dorm_bed_6beil8']?.canView === 1)
+                          ? (openBlock(), createBlock(_component_el_button, {
+                              key: 0,
+                              link: "",
+                              type: "primary",
+                              onClick: $event => (openDetailView('lc_dorm_bed_6beil8', row))
+                            }, {
+                              default: withCtx(() => [
+                                createTextVNode(toDisplayString(cellText("lc_dorm_bed_6beil8", "bed_no", "input", row)), 1)
+                              ]),
+                              _: 2
+                            }, 1032, ["onClick"]))
+                          : (openBlock(), createElementBlock("span", _hoisted_20, toDisplayString(cellText("lc_dorm_bed_6beil8", "bed_no", "input", row)), 1))
+                      ]),
+                      _: 1
+                    }),
+                    createVNode(_component_el_table_column, {
+                      label: "床位类型",
+                      "min-width": "110",
+                      "show-overflow-tooltip": ""
+                    }, {
+                      default: withCtx(({ row }) => [
+                        createTextVNode(toDisplayString(cellText("lc_dorm_bed_6beil8", "bed_type", "select", row)), 1)
+                      ]),
+                      _: 1
+                    }),
+                    createVNode(_component_el_table_column, {
+                      label: "床位状态",
+                      "min-width": "110",
+                      "show-overflow-tooltip": ""
+                    }, {
+                      default: withCtx(({ row }) => [
+                        createTextVNode(toDisplayString(cellText("lc_dorm_bed_6beil8", "bed_status", "select", row)), 1)
+                      ]),
+                      _: 1
+                    }),
+                    createVNode(_component_el_table_column, {
+                      label: "操作",
+                      width: "180",
+                      align: "center",
+                      fixed: "right"
+                    }, {
+                      default: withCtx(({ row }) => [
+                        (modelPerms['lc_dorm_bed_6beil8']?.canEdit === 1)
+                          ? (openBlock(), createBlock(_component_el_button, {
+                              key: 0,
+                              link: "",
+                              type: "primary",
+                              onClick: $event => (openEditor('sub', row, 'lc_dorm_bed_6beil8', 'edit'))
+                            }, {
+                              default: withCtx(() => [...(_cache[35] || (_cache[35] = [
+                                createTextVNode("修改", -1)
+                              ]))]),
+                              _: 1
+                            }, 8, ["onClick"]))
+                          : createCommentVNode("", true),
+                        (modelPerms['lc_dorm_bed_6beil8']?.canView === 1)
+                          ? (openBlock(), createBlock(_component_el_button, {
+                              key: 1,
+                              link: "",
+                              type: "primary",
+                              onClick: $event => (openEditor('sub', row, 'lc_dorm_bed_6beil8', 'view'))
+                            }, {
+                              default: withCtx(() => [...(_cache[36] || (_cache[36] = [
+                                createTextVNode("查看", -1)
+                              ]))]),
+                              _: 1
+                            }, 8, ["onClick"]))
+                          : createCommentVNode("", true),
+                        (modelPerms['lc_dorm_bed_6beil8']?.canDelete === 1)
+                          ? (openBlock(), createBlock(_component_el_button, {
+                              key: 2,
+                              link: "",
+                              type: "danger",
+                              onClick: $event => (removeRow('lc_dorm_bed_6beil8', row.id, () => loadSubList('lc_dorm_bed_6beil8')))
+                            }, {
+                              default: withCtx(() => [...(_cache[37] || (_cache[37] = [
+                                createTextVNode("删除", -1)
+                              ]))]),
+                              _: 1
+                            }, 8, ["onClick"]))
+                          : createCommentVNode("", true)
+                      ]),
+                      _: 1
+                    })
+                  ]),
+                  _: 1
+                }, 8, ["data"])), [
+                  [_directive_loading, subState['lc_dorm_bed_6beil8']?.loading]
+                ]),
+                ((subState['lc_dorm_bed_6beil8']?.total || 0) > 0)
+                  ? (openBlock(), createBlock(_component_el_pagination, {
+                      key: 0,
+                      class: "wb-pager",
+                      layout: "total, prev, pager, next",
+                      total: subState['lc_dorm_bed_6beil8'].total,
+                      "current-page": subState['lc_dorm_bed_6beil8'].page,
+                      "onUpdate:currentPage": _cache[14] || (_cache[14] = $event => ((subState['lc_dorm_bed_6beil8'].page) = $event)),
+                      "page-size": subState['lc_dorm_bed_6beil8'].pageSize,
+                      onCurrentChange: _cache[15] || (_cache[15] = () => loadSubList('lc_dorm_bed_6beil8'))
+                    }, null, 8, ["total", "current-page", "page-size"]))
+                  : createCommentVNode("", true)
+              ], 64))
+        ], 512), [
+          [vShow, activeNode.value === 'lc_dorm_bed_6beil8']
+        ]),
+        (activeNode.value && !isKnownNode(activeNode.value))
+          ? (openBlock(), createBlock(_component_el_empty, {
+              key: 0,
+              description: "未找到对应子模块面板",
+              "image-size": 72
+            }))
+          : createCommentVNode("", true)
+      ])
+    ]),
+    createVNode(_component_el_drawer, {
+      modelValue: advancedVisible.value,
+      "onUpdate:modelValue": _cache[20] || (_cache[20] = $event => ((advancedVisible).value = $event)),
+      title: "高级查询",
+      direction: "rtl",
+      size: "420px",
+      "destroy-on-close": ""
+    }, {
+      default: withCtx(() => [
+        (advancedTable.value === 'lc_dorm_bed_6beil8')
+          ? (openBlock(), createElementBlock("div", _hoisted_21, [
+              createElementVNode("div", _hoisted_22, [
+                createVNode(_component_el_input, {
+                  modelValue: subState['lc_dorm_bed_6beil8'].query['bed_no'],
+                  "onUpdate:modelValue": _cache[16] || (_cache[16] = $event => ((subState['lc_dorm_bed_6beil8'].query['bed_no']) = $event)),
+                  clearable: "",
+                  placeholder: "请输入床位号"
+                }, null, 8, ["modelValue"])
+              ]),
+              createElementVNode("div", _hoisted_23, [
+                createVNode(_component_el_select, {
+                  modelValue: subState['lc_dorm_bed_6beil8'].query['bed_status'],
+                  "onUpdate:modelValue": _cache[17] || (_cache[17] = $event => ((subState['lc_dorm_bed_6beil8'].query['bed_status']) = $event)),
+                  clearable: "",
+                  placeholder: "请选择床位状态",
+                  style: {"width":"100%"}
+                }, {
+                  default: withCtx(() => [
+                    createVNode(_component_el_option, {
+                      label: "全部",
+                      value: ""
+                    })
+                  ]),
+                  _: 1
+                }, 8, ["modelValue"])
+              ]),
+              createElementVNode("div", _hoisted_24, [
+                createVNode(_component_el_button, {
+                  type: "primary",
+                  onClick: _cache[18] || (_cache[18] = $event => {runSubQuery('lc_dorm_bed_6beil8'); advancedVisible.value = false;})
+                }, {
+                  default: withCtx(() => [...(_cache[38] || (_cache[38] = [
+                    createTextVNode("查询", -1)
+                  ]))]),
+                  _: 1
+                }),
+                createVNode(_component_el_button, {
+                  onClick: _cache[19] || (_cache[19] = $event => (resetSubQuery('lc_dorm_bed_6beil8')))
+                }, {
+                  default: withCtx(() => [...(_cache[39] || (_cache[39] = [
+                    createTextVNode("重置", -1)
+                  ]))]),
+                  _: 1
+                })
+              ])
+            ]))
+          : createCommentVNode("", true)
+      ]),
+      _: 1
+    }, 8, ["modelValue"]),
+    createVNode(_component_el_dialog, {
+      modelValue: formOpen.value,
+      "onUpdate:modelValue": _cache[21] || (_cache[21] = $event => ((formOpen).value = $event)),
+      title: formTitle.value,
+      width: "80%",
+      "align-center": "",
+      draggable: "",
+      "append-to-body": "",
+      "destroy-on-close": "",
+      class: "form-dialog",
+      "show-close": false,
+      onClose: handleFormDialogClose
+    }, {
+      default: withCtx(() => [
+        (formOpen.value)
+          ? (openBlock(), createBlock(_component_dynamic_renderer, {
+              key: 0,
+              path: getFormPath(),
+              mode: formMode.value,
+              id: formId.value,
+              onSuccess: handleFormSuccess,
+              onSwitchMode: handleFormSwitchMode
+            }, null, 8, ["path", "mode", "id"]))
+          : createCommentVNode("", true)
+      ]),
+      _: 1
+    }, 8, ["modelValue", "title"])
+  ], 2))
+}
+}
+
+};
+const Page = /*#__PURE__*/_export_sfc(_sfc_main, [['__scopeId',"data-v-e33bc50c"]]);
+
+export { Page, Page as default };

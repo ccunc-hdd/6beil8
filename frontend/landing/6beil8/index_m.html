@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-landing-version="v3">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI + 高校迎新系统 · 慧点点</title>
+<meta name="keywords" content="高校迎新,报到办理,材料审核,宿舍床位,入学教育,迎新分析,绿色通道,新生服务">
+<meta name="description" content="一张报到单串起预报到、材料审核、缴费与资助、现场核验、分床入住；六个子系统与十个只读智能体把判断前半段交给 AI，人签字才落库。">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html,body{margin:0;padding:0;overflow-x:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  color:#0F172A;background:#fff;font-size:14px;line-height:1.5;padding-top:52px;padding-bottom:58px}
+body.lock{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+h1,h2,h3,h4,p,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+img,svg{max-width:100%}
+.m-wrap{max-width:740px;margin:0 auto;padding:0 16px}
+.m-sec{padding:10px 0}
+.m-sec,.sec--stage{scroll-margin-top:60px}
+.m-head{margin-bottom:20px}
+.m-head h2{font-size:18px;font-weight:700;line-height:1.35;letter-spacing:-.2px}
+.m-head p{margin-top:6px;font-size:12px;line-height:1.6;color:#5B6B85}
+.m-kicker{display:block;font-size:11px;font-weight:600;letter-spacing:1px;color:#1A5CFF;margin-bottom:4px}
+
+/* ---------- 顶部导航 + 抽屉 ---------- */
+.topbar{position:fixed;top:0;left:0;right:0;height:52px;z-index:60;display:flex;align-items:center;
+  justify-content:space-between;padding:0 14px;color:#fff;
+  background:linear-gradient(90deg,rgba(22,82,240,.96),rgba(123,63,242,.94));
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.m-brand{display:flex;align-items:center;gap:8px;min-height:44px;color:#fff}
+.m-brand i{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font-style:normal;
+  font-weight:700;font-size:13px;background:linear-gradient(135deg,#35C8FF,#7B3FF2);
+  box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.m-brand b{font-size:15px;font-weight:600;letter-spacing:.5px}
+.m-brand em{font-size:11px;font-style:normal;opacity:.85}
+#navBtn{width:44px;height:44px;margin-right:-8px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center}
+#navBtn i{display:block;width:18px;height:2px;border-radius:2px;background:#fff;margin:2px 0}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:80;width:78%;max-width:340px;background:#fff;
+  border-left:1px solid #E6EEFA;padding:16px 16px calc(20px + env(safe-area-inset-bottom));
+  overflow-y:auto;transform:translateX(102%);transition:transform .26s ease}
+.drawer.open{transform:translateX(0)}
+.drawer-hd{display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;
+  border-bottom:1px solid #EEF3FC;margin-bottom:8px}
+.drawer-hd b{font-size:14px}
+.drawer-x{width:44px;height:44px;font-size:22px;line-height:1;color:#5B6B85}
+.drawer-nav a{display:flex;align-items:center;justify-content:space-between;min-height:48px;
+  padding:0 4px;border-bottom:1px dashed #EDF1F9;font-size:14px;color:#22304A}
+.drawer-nav a i{width:7px;height:7px;border-top:2px solid #8FA3C8;border-right:2px solid #8FA3C8;
+  transform:rotate(45deg)}
+.drawer-cta{width:100%;margin-top:14px}
+.drawer-mask{position:fixed;inset:0;z-index:70;background:rgba(8,18,38,.42);opacity:0;
+  pointer-events:none;transition:opacity .2s}
+.drawer-mask.open{opacity:1;pointer-events:auto}
+
+/* ---------- 按钮 ---------- */
+.m-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;
+  border-radius:10px;font-size:14px;font-weight:600;line-height:1.2}
+.m-btn--pri{color:#fff;background:linear-gradient(90deg,#1652F0,#7B3FF2);box-shadow:0 8px 18px rgba(22,82,240,.28)}
+.m-btn--line{color:#1652F0;background:#fff;border:1px solid #C9D9F5}
+.m-btn--full{width:100%;min-height:46px}
+
+/* ---------- HERO ---------- */
+.m-hero{position:relative;padding:18px 0 34px;background:
+  radial-gradient(80% 55% at 12% 0%,rgba(22,82,240,.18),transparent 60%),
+  radial-gradient(70% 50% at 92% 12%,rgba(123,63,242,.16),transparent 62%),
+  linear-gradient(165deg,#EEF5FF,#F8FBFF 46%,#EEF3FF)}
+.m-badge{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;
+  color:#1A5CFF;font-size:11.5px;font-weight:600;background:rgba(26,92,255,.1);
+  border:1px solid rgba(26,92,255,.18)}
+.m-hero h1{margin-top:12px;font-size:26px;line-height:1.25;font-weight:800;letter-spacing:-.4px;
+  background:linear-gradient(90deg,#1652F0,#7B3FF2,#00B6D8);-webkit-background-clip:text;
+  background-clip:text;color:transparent}
+.m-slogan{margin-top:8px;font-size:15px;font-weight:600;color:#22304A}
+.m-triple{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.m-triple span{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 9px;border-radius:6px;
+  background:#fff;border:1px solid #E1EBFB;font-size:11.5px;color:#3D4E68}
+.m-triple span i{width:5px;height:5px;border-radius:50%;background:#1A5CFF}
+.type-line{margin-top:12px;font-size:12.5px;color:#3D4E68;min-height:20px}
+.type-line .caret{display:inline-block;width:2px;height:13px;margin-left:3px;vertical-align:-1px;
+  background:#00B6D8;animation:blink 1s steps(2) infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.m-cta{display:flex;gap:10px;margin-top:14px}
+.m-cta .m-btn{flex:1;padding:0 8px;font-size:13.5px}
+.m-desc{margin-top:12px;font-size:12.5px;line-height:1.7;color:#5B6B85}
+
+/* ---------- AI 工作台迷你卡 ---------- */
+.m-wb-wrap{margin-top:16px;background:#fff;border-radius:12px;padding:8px;
+  box-shadow:0 10px 24px rgba(16,52,120,.12);border:1px solid #EDF3FE}
+.m-wb-tabs{display:flex;gap:6px;margin:-8px 0 4px}
+.m-wb-tab{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;
+  padding:0;background:none;border:0}
+.m-wb-tab span{display:block;width:100%;line-height:24px;border-radius:999px;background:#EFF4FF;
+  border:1px solid #DCE7FB;font-size:11px;color:#3D4E68;text-align:center}
+.m-wb-tab.on span{background:#1A5CFF;border-color:#1A5CFF;color:#fff;font-weight:600}
+.m-wb{overflow:visible}
+.m-wb[hidden]{display:none}
+.m-wb .chat{border-radius:8px;padding:6px 8px;font-size:11.5px;line-height:1.45;margin-bottom:5px}
+.m-wb .chat.u{margin-left:auto;max-width:82%;background:#1A5CFF;color:#fff}
+.m-wb .chat.b{background:#F1F5FF;color:#22304A}
+.m-wb .nums{display:flex;gap:6px}
+.m-wb .nums b{flex:1;min-height:42px;display:flex;flex-direction:column;justify-content:center;
+  gap:1px;padding:2px 8px;border-radius:8px;background:#F8FAFF;border:1px solid #E3ECFF;
+  font-size:15px;font-weight:700;color:#1652F0}
+.m-wb .nums b span{font-size:10px;font-weight:500;color:#7C8CA6}
+
+/* ---------- 六卡 ---------- */
+.m-sec--cards{padding:0 0 10px}
+.m-cards{position:relative;z-index:20;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;margin:-34px 0 0;background:#fff;border-radius:14px;padding:10px;
+  box-shadow:0 12px 28px rgba(10,31,68,.12)}
+.mc{position:relative;min-height:62px;padding:8px 8px 8px 34px;border-radius:10px;
+  background:#F8FBFF;border:1px solid #E6EEFA;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.mc::before{content:"";position:absolute;left:9px;top:50%;transform:translateY(-50%);width:18px;height:18px;
+  border-radius:5px;background:linear-gradient(135deg,#1A5CFF,#00D4FF)}
+.mc b{font-size:13px;font-weight:600;color:#0F172A}
+.mc span{font-size:11.5px;line-height:1.4;color:#5B6B85}
+.mc:active{transform:scale(.98)}
+
+/* ---------- 演示台 ---------- */
+.sec--stage{padding:20px 0 10px}
+.stage-hd{margin-bottom:20px}
+.stage-hd h2{font-size:18px;font-weight:700;line-height:1.35;letter-spacing:-.2px}
+.stage-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.stage-tab{min-height:44px;border-radius:10px;border:1px solid #DCE7FB;background:#EFF4FF;
+  color:#3D4E68;font-size:12.5px;font-weight:600}
+.stage-tab.on{background:#1A5CFF;border-color:#1A5CFF;color:#fff}
+.stage-frame{background:#fff;border:1px solid #E6EEFA;border-radius:12px;overflow:hidden;margin:0 12px;
+  box-shadow:0 10px 24px rgba(16,52,120,.08)}
+.stage-frame--full{position:fixed;inset:8px;z-index:90;margin:0;overflow:auto;
+  box-shadow:0 18px 44px rgba(8,18,38,.34)}
+.stage-bar{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;
+  background:linear-gradient(90deg,#EAF1FF,#F8FBFF);border-bottom:1px solid #EEF3FC}
+.dots{display:flex;gap:4px}
+.dots i{width:6px;height:6px;border-radius:50%;background:#C9D9F5}
+.stage-url{flex:1;min-width:0;font-size:10px;color:#7C8CA6;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis}
+.stage-tools{display:flex;gap:2px}
+.stage-tools button{min-width:44px;min-height:44px;font-size:10.5px;color:#3D4E68;border-radius:8px}
+.stage-tools button:active{background:#EFF4FF}
+.stage-body{padding:10px 12px}
+.sv-app{padding-bottom:4px}
+.sv-app[hidden]{display:none}
+.sv-crumb{font-size:10.5px;color:#7C8CA6;margin-bottom:6px}
+.sv-acts{display:flex;gap:6px;margin-bottom:8px}
+.sv-acts b{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;
+  border-radius:8px;background:#F4F7FF;border:1px solid #E6EEFA;font-size:11.5px;font-weight:500;color:#3D4E68}
+.sv-acts b.pri{background:#1A5CFF;border-color:#1A5CFF;color:#fff;font-weight:600}
+.sv-kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.sv-card{background:#F8FBFF;border:1px solid #EEF3FC;border-radius:8px;padding:6px 8px;min-width:0}
+.sv-card span{display:block;font-size:10px;color:#7C8CA6}
+.sv-card b{display:block;font-size:18px;font-weight:700;line-height:1.25;color:#1A5CFF}
+.sv-card em{font-size:9.5px;font-style:normal;color:#8FA3C8}
+.sv-rows{margin-top:8px}
+.sv-row{display:flex;align-items:center;gap:6px;min-height:44px;padding:3px 0;
+  border-bottom:1px dashed #EDF1F9;font-size:11.5px}
+.sv-row b{font-size:10.5px;font-weight:600;color:#5B6B85;white-space:nowrap}
+.sv-row span{flex:1;min-width:0;color:#22304A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sv-tag{position:relative;flex:none;font-style:normal;font-size:10px;padding:2px 6px 2px 13px;
+  border-radius:999px;background:#EAF7EF;color:#1E8E4E;white-space:nowrap}
+.sv-tag::before{content:"";position:absolute;left:6px;top:50%;margin-top:-2.5px;width:5px;height:5px;
+  border-radius:50%;background:#28C840}
+.sv-tag.warn{background:#FFF4E8;color:#B26205}
+.sv-tag.warn::before{background:#FF8A3D}
+.sv-path{display:flex;gap:4px;margin-top:8px;flex-wrap:wrap}
+.sv-path b{font-size:10px;font-weight:500;padding:3px 7px;border-radius:6px;background:#F1F5FF;color:#3D4E68}
+.sv-path b.pri{background:#1A5CFF;color:#fff;font-weight:600}
+.sv-chips{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.sv-chip{font-style:normal;font-size:10px;padding:2px 7px;border-radius:6px;background:#F8FBFF;
+  border:1px solid #E6EEFA;color:#5B6B85}
+.sv-foot{display:flex;flex-wrap:wrap;gap:3px 10px;margin-top:8px;font-size:10px;color:#5B6B85}
+.sv-foot b{color:#1A5CFF}
+.stage-foot{padding:8px 12px 10px;border-top:1px solid #EEF3FC}
+.prog{height:3px;border-radius:3px;background:#EDF1F9;overflow:hidden}
+.prog i{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,#1A5CFF,#7B3FF2)}
+.stage-count{display:block;margin-top:6px;font-size:10.5px;color:#7C8CA6}
+
+/* ---------- 产品架构 ---------- */
+.m-tabs{display:flex;gap:8px;margin-bottom:20px}
+.m-tab{flex:1;min-height:44px;border-radius:999px;background:#EFF4FF;border:1px solid #DCE7FB;
+  color:#3D4E68;font-size:12.5px;font-weight:600}
+.m-tab.on{background:#1A5CFF;border-color:#1A5CFF;color:#fff}
+.m-arch-panel[hidden],.m-feat-panel[hidden],.m-hl-panel[hidden],.m-case[hidden]{display:none}
+.m-roles{display:flex;flex-wrap:wrap;gap:4px}
+.m-roles span{font-size:10.5px;padding:3px 7px;border-radius:6px;background:#EFF4FF;color:#3D4E68;
+  border:1px solid #E1EBFB}
+.m-banner{margin-top:8px;padding:8px 10px;border-radius:8px;color:#fff;font-size:11px;line-height:1.5;
+  background:linear-gradient(90deg,#1A5CFF,#7B3FF2)}
+.m-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.m-arch-card{background:#F8FBFF;border:1px solid #E6EEFA;border-radius:10px;padding:8px;min-width:0}
+.m-arch-card>b{display:block;font-size:11.5px;font-weight:600;color:#0F172A;margin-bottom:6px}
+.m-chips{display:flex;flex-wrap:wrap;gap:4px;max-height:60px;overflow:hidden}
+.arch-chip{font-size:10px;line-height:1.45;padding:2px 6px;border-radius:6px;background:#EFF4FF;
+  color:#3D4E68;max-width:100%;overflow-wrap:anywhere}
+.m-sys-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.m-sys{background:#F8FBFF;border:1px solid #E6EEFA;border-radius:10px;padding:7px 6px;min-width:0}
+.m-sys-hd{display:block;font-size:11px;font-weight:600;color:#0F172A;margin-bottom:4px;
+  overflow-wrap:anywhere}
+.m-sys li{font-size:10.5px;line-height:1.45;color:#3D4E68;overflow-wrap:anywhere;min-width:0}
+.m-pf{background:#FBFDFF;border:1px solid #E3ECFF;border-radius:10px;padding:8px;min-width:0}
+.m-pf>b{display:block;font-size:11.5px;font-weight:600;color:#0F172A;margin-bottom:6px}
+.m-value>div,.m-flow>div{display:flex;gap:8px;padding:7px 0;border-bottom:1px dashed #EDF1F9}
+.m-value em,.m-flow em{flex:none;width:22px;height:22px;border-radius:6px;background:#EFF4FF;
+  color:#1A5CFF;font-style:normal;font-size:11px;font-weight:600;display:grid;place-items:center}
+.m-value b,.m-flow b{display:block;font-size:12.5px;font-weight:600;color:#0F172A}
+.m-value span,.m-flow span{display:block;font-size:11.5px;line-height:1.55;color:#5B6B85;margin-top:2px}
+.m-flow em{border-radius:50%;background:linear-gradient(135deg,#1A5CFF,#7B3FF2);color:#fff}
+
+/* ---------- 产品功能 ---------- */
+.m-tabs--grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.m-tabs--grid .m-tab{min-height:44px;font-size:11.5px;border-radius:8px;padding:0 2px}
+.m-feat-intro{margin-bottom:10px}
+.m-feat-intro h3{font-size:14px;font-weight:700;line-height:1.4}
+.m-feat-intro p{margin-top:4px;font-size:11.5px;line-height:1.65;color:#5B6B85}
+.m-cards4{display:grid;grid-template-columns:1fr;gap:10px}
+.m-card4{background:#fff;border:1px solid #EDF1F9;border-radius:10px;padding:10px;
+  box-shadow:0 6px 16px rgba(16,52,120,.08)}
+.m-card4 h4{font-size:13px;font-weight:600;color:#0F172A}
+.m-card4 p{margin:3px 0 8px;font-size:11.5px;color:#5B6B85}
+.shot,.shot-chart,.faux-visual{height:92px;border:2px solid #1A5CFF;border-radius:8px;background:#F8FBFF;
+  padding:8px;display:flex;flex-direction:column;gap:5px;overflow:hidden}
+.shot b,.shot-chart b,.faux-visual b{font-size:10px;font-weight:600;color:#1652F0}
+.shot em,.shot-chart em,.faux-visual em{font-style:normal;font-size:9.5px;line-height:1.4;color:#3D4E68;
+  background:#EFF4FF;border-radius:4px;padding:2px 5px;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis}
+.shot-chart .bars{display:flex;align-items:flex-end;gap:6px;flex:1;min-height:34px}
+.shot-chart .bars i{flex:1;border-radius:3px 3px 0 0;background:linear-gradient(180deg,#7B3FF2,#1A5CFF)}
+.faux-visual{background:#FBFDFF}
+.faux-visual .fv{display:flex;align-items:center;gap:6px}
+.faux-visual .fv i{width:9px;height:9px;border-radius:3px;background:#1A5CFF;flex:none}
+.faux-visual .fv span{font-size:9.5px;color:#3D4E68;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis}
+
+/* ---------- 产品优势 ---------- */
+.m-tabs--2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.m-hl{background:#F8FBFF;border:1px solid #E6EEFA;border-radius:12px;padding:12px}
+.m-hl .hl-desc{font-size:12px;line-height:1.7;color:#3D4E68}
+.m-hl .hl-points{margin-top:8px}
+.m-hl .hl-points li{position:relative;padding-left:12px;font-size:12px;line-height:1.7;color:#22304A}
+.m-hl .hl-points li::before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;
+  border-radius:50%;background:#1A5CFF}
+.m-hl .hl-metric{display:flex;align-items:baseline;gap:8px;margin-top:10px;padding-top:10px;
+  border-top:1px dashed #DCE7FB}
+.m-hl .hl-metric span{font-size:11px;color:#7C8CA6}
+.m-hl .hl-metric b{font-size:22px;font-weight:700;letter-spacing:-.5px;
+  background:linear-gradient(90deg,#1652F0,#7B3FF2);-webkit-background-clip:text;background-clip:text;
+  color:transparent}
+
+/* ---------- 客户案例 ---------- */
+.m-chips-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.m-case-tab{min-height:44px;padding:0 12px;border-radius:999px;background:#EFF4FF;
+  border:1px solid #DCE7FB;color:#3D4E68;font-size:11.5px;font-weight:600;text-align:left}
+.m-case-tab.on{background:#1A5CFF;border-color:#1A5CFF;color:#fff}
+.m-case{background:#fff;border:1px solid #E6EEFA;border-radius:12px;padding:12px;
+  box-shadow:0 6px 16px rgba(16,52,120,.08)}
+.m-case dl{margin:0}
+.m-case .cs{display:flex;gap:8px;padding:7px 0;border-bottom:1px dashed #EDF1F9}
+.m-case .cs:last-child{border-bottom:0}
+.m-case .cs dt{flex:none;width:46px;font-size:11px;color:#7C8CA6}
+.m-case .cs dd{flex:1;min-width:0;margin:0;font-size:12.5px;line-height:1.6;color:#22304A}
+.m-case .cs.result dd{border-left:3px solid #1A5CFF;padding-left:8px}
+
+/* ---------- 常见咨询 ---------- */
+.m-faq{border-radius:10px}
+.faq-item{background:#fff;border:1px solid #E6EEFA;border-radius:10px;margin-bottom:8px;
+  padding:0 12px;overflow:hidden}
+.faq-item summary{display:flex;align-items:center;justify-content:space-between;gap:8px;
+  min-height:48px;font-size:12.5px;font-weight:600;color:#0F172A;cursor:pointer;list-style:none}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"+";flex:none;font-size:16px;font-weight:400;color:#8FA3C8}
+.faq-item[open] summary::after{content:"×";color:#1A5CFF}
+.faq-item p{padding:0 0 12px;font-size:12.5px;line-height:1.75;color:#3D4E68}
+
+/* ---------- 页脚 + tabbar ---------- */
+.m-foot{background:#F7FAFF;border-top:1px solid #E6EEFA;padding:16px;text-align:center;
+  font-size:12.5px;line-height:1.8;color:#5B6B85}
+.m-foot p{margin:0}
+.m-foot a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px;color:#5B6B85}
+.m-tabbar{position:fixed;left:0;right:0;bottom:0;z-index:65;display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));height:52px;background:#fff;
+  border-top:1px solid #E6EEFA;padding-bottom:env(safe-area-inset-bottom)}
+.m-tabbar a,.m-tabbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:2px;min-height:44px;font-size:11.5px;color:#8FA3C8}
+.m-tabbar i{width:18px;height:18px;border-radius:5px;border:1.5px solid currentColor;display:block}
+.m-tabbar a.on,.m-tabbar button.on{color:#1A5CFF;font-weight:600}
+
+/* ---------- 申请体验 ---------- */
+.apply-mask{position:fixed;inset:0;z-index:100;background:rgba(8,18,38,.5);display:flex;
+  align-items:flex-end;justify-content:center}
+.apply-mask[hidden]{display:none}
+.apply{width:100%;max-width:740px;max-height:88vh;overflow-y:auto;background:#fff;
+  border-radius:14px 14px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom))}
+.apply-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.apply-hd b{font-size:16px}
+.apply-x{width:44px;height:44px;font-size:22px;color:#5B6B85;line-height:1}
+.apply label{display:block;margin-bottom:10px;font-size:12px;color:#3D4E68}
+.apply input,.apply select,.apply textarea{display:block;width:100%;min-height:44px;margin-top:4px;
+  padding:8px 10px;border:1px solid #DCE7FB;border-radius:8px;background:#FBFDFF;color:#0F172A;
+  font-family:inherit;font-size:14px;line-height:1.4}
+.apply textarea{min-height:76px;resize:vertical}
+.apply-tip{min-height:18px;margin-top:8px;font-size:12px;line-height:1.6;color:#5B6B85}
+.apply-tip.ok{color:#1E8E4E}
+.apply-tip.err{color:#C2410C}
+
+/* ---------- 小屏 / 平板 ---------- */
+@media (max-width:359px){
+  .m-hero h1{font-size:23px}
+  .m-cards{grid-template-columns:1fr}
+}
+@media (min-width:740px){
+  .m-hero h1{font-size:30px}
+  .m-cards4{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion: reduce){
+  .type-line .caret{animation:none}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="m-brand" href="http://www.ccunc.com/m-index.html"><i aria-hidden="true">苏</i><b>苏柏亚</b><em>高校迎新</em></a>
+  <button id="navBtn" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="drawer"><i></i><i></i><i></i></button>
+</header>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="站内目录" aria-hidden="true">
+  <div class="drawer-hd"><b>苏柏亚 · 慧点点</b><button class="drawer-x" type="button" data-drawer-close aria-label="关闭菜单">×</button></div>
+  <nav class="drawer-nav">
+    <a href="#demo"><span>产品演示</span><i aria-hidden="true"></i></a>
+    <a href="#architecture"><span>产品架构</span><i aria-hidden="true"></i></a>
+    <a href="#features"><span>产品功能</span><i aria-hidden="true"></i></a>
+    <a href="#highlights"><span>产品优势</span><i aria-hidden="true"></i></a>
+    <a href="#cases"><span>客户案例</span><i aria-hidden="true"></i></a>
+    <a href="#faq"><span>常见咨询</span><i aria-hidden="true"></i></a>
+  </nav>
+  <button class="m-btn m-btn--pri drawer-cta" type="button" data-apply>申请体验</button>
+</aside>
+<div class="drawer-mask" id="drawerMask" aria-hidden="true"></div>
+
+<section class="m-hero" id="top">
+  <div class="m-wrap">
+    <span class="m-badge">慧点点 · 高校迎新</span>
+    <h1>AI + 高校迎新系统</h1>
+    <p class="m-slogan">AI 原生迎新，一单贯通</p>
+    <div class="m-triple">
+      <span><i aria-hidden="true"></i>一单贯通</span>
+      <span><i aria-hidden="true"></i>六岗协同</span>
+      <span><i aria-hidden="true"></i>十段先判</span>
+    </div>
+    <p class="type-line" data-type aria-live="off"><span>一张报到单过六道岗</span><i class="caret" aria-hidden="true"></i></p>
+    <div class="m-cta">
+      <a class="m-btn m-btn--pri" href="https://gitee.com/ccunc-hdd/6beil8" target="_blank" rel="noopener noreferrer">gitee源码</a>
+      <a class="m-btn m-btn--line" href="https://github.com/ccunc-hdd/6beil8" target="_blank" rel="noopener noreferrer">github源码</a>
+    </div>
+    <p class="m-desc">报到、材料、缴费、床位、教育、门户一条链，换校只改批次与类目。</p>
+    <div class="m-wb-wrap" aria-label="AI 工作台演示">
+      <div class="m-wb-tabs" role="tablist" aria-label="AI 工作台视图">
+        <button class="m-wb-tab on" type="button" role="tab" aria-selected="true" data-wbtab="0"><span>人人</span></button>
+        <button class="m-wb-tab" type="button" role="tab" aria-selected="false" data-wbtab="1"><span>岗位</span></button>
+        <button class="m-wb-tab" type="button" role="tab" aria-selected="false" data-wbtab="2"><span>部门</span></button>
+      </div>
+      <div class="m-wb" data-wbscreen="0">
+        <div class="chat u">问我还差哪一步</div>
+        <div class="chat b">材料 3/5，待补 2 项；报到码已发。</div>
+        <div class="nums"><b><span>材料</span>3/5</b><b><span>待补</span>2</b></div>
+      </div>
+      <div class="m-wb" data-wbscreen="1" hidden>
+        <div class="chat u">问这一屏先审谁</div>
+        <div class="chat b">缺件优先，2 条超期，已出退回草稿 2 条。</div>
+        <div class="nums"><b><span>待审</span>6</b><b><span>草稿</span>2</b></div>
+      </div>
+      <div class="m-wb" data-wbscreen="2" hidden>
+        <div class="chat u">问哪个学院落后</div>
+        <div class="chat b">全校报到率 67.5%，最慢学院 52%。</div>
+        <div class="nums"><b><span>报到率</span>67.5%</b><b><span>学院</span>6</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="m-sec m-sec--cards" aria-label="内容导航">
+  <div class="m-wrap">
+    <div class="m-cards">
+      <a class="mc" href="#demo"><b>产品演示</b><span>看一单从报到到入住</span></a>
+      <a class="mc" href="#architecture"><b>产品架构</b><span>三个视角看这一套</span></a>
+      <a class="mc" href="#features"><b>产品功能</b><span>六个子系统加十段判断</span></a>
+      <a class="mc" href="#highlights"><b>产品优势</b><span>选它的四个理由</span></a>
+      <a class="mc" href="#cases"><b>客户案例</b><span>三种规模怎么用</span></a>
+      <a class="mc" href="#faq"><b>常见咨询</b><span>迎新季最常问的五句</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec--stage" id="demo" data-demo="stage">
+  <div class="m-wrap">
+    <div class="stage-hd"><h2>产品演示：一单从预报到到入住</h2></div>
+    <div class="stage-tabs" role="tablist" aria-label="演示场景">
+      <button class="stage-tab on" type="button" role="tab" id="tab-1" aria-selected="true" aria-controls="scene-1" data-scene="scene-1">预报到填单</button>
+      <button class="stage-tab" type="button" role="tab" id="tab-2" aria-selected="false" aria-controls="scene-2" data-scene="scene-2">扫码确认</button>
+      <button class="stage-tab" type="button" role="tab" id="tab-3" aria-selected="false" aria-controls="scene-3" data-scene="scene-3">分床入住</button>
+      <button class="stage-tab" type="button" role="tab" id="tab-4" aria-selected="false" aria-controls="scene-4" data-scene="scene-4">AI 接手</button>
+    </div>
+    <div class="stage-frame" id="stageFrame">
+      <div class="stage-bar">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="stage-url" data-url>demo.6beil8.local/scene-1</span>
+        <span class="stage-tools">
+          <button type="button" id="playBtn" data-pause aria-pressed="true" aria-label="暂停自动轮播">暂停</button>
+          <button type="button" data-replay aria-label="重播">重播</button>
+          <button type="button" data-full aria-label="放大演示台">放大</button>
+        </span>
+      </div>
+      <div class="stage-body">
+        <div class="stage-panel sv-app" id="scene-1" data-scene="scene-1" role="tabpanel" aria-labelledby="tab-1">
+          <div class="sv-crumb">工作台 / 报到办理 / 预报到填单</div>
+          <div class="sv-acts"><b>刷新</b><b>导出</b><b class="pri">批量处理</b></div>
+          <div class="sv-kpi">
+            <div class="sv-card sk2"><span>应填报</span><b>40</b><em>2026A 批次</em></div>
+            <div class="sv-card sk2"><span>已提交</span><b>33</b><em>+3</em></div>
+            <div class="sv-card sk2"><span>待补正</span><b>5</b><em>−2</em></div>
+            <div class="sv-card sk2"><span>处理中</span><b>6</b><em>本屏待办</em></div>
+          </div>
+          <div class="sv-rows">
+            <div class="sv-row"><b>PR-2609-0837</b><span>张* · 材料 3/5</span><i class="sv-tag warn">待补正</i></div>
+            <div class="sv-row"><b>PR-2609-0838</b><span>李* · 材料 5/5</span><i class="sv-tag">已提交</i></div>
+            <div class="sv-row"><b>PR-2609-0839</b><span>王* · 材料 5/5</span><i class="sv-tag">已提交</i></div>
+            <div class="sv-row"><b>PR-2609-0840</b><span>赵* · 材料 4/5</span><i class="sv-tag warn">待补正</i></div>
+            <div class="sv-row"><b>PR-2609-0841</b><span>陈* · 材料 5/5</span><i class="sv-tag">已提交</i></div>
+            <div class="sv-row"><b>PR-2609-0842</b><span>周* · 材料 5/5</span><i class="sv-tag">已提交</i></div>
+          </div>
+          <div class="sv-path"><b class="pri">选批次</b><b>对材料</b><b>推补正</b></div>
+          <div class="sv-chips"><em class="sv-chip">缺件优先</em><em class="sv-chip">退回原因必填</em></div>
+          <div class="sv-foot"><span>已加载 <b>6</b> 条</span><span>待确认 <b>2</b> 条</span><span>同步 08:40</span><span>第 1 / 4 屏</span></div>
+        </div>
+        <div class="stage-panel sv-app" id="scene-2" data-scene="scene-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+          <div class="sv-crumb">工作台 / 报到办理 / 扫码确认</div>
+          <div class="sv-acts"><b>刷新</b><b>导出</b><b class="pri">批量处理</b></div>
+          <div class="sv-kpi">
+            <div class="sv-card sk2"><span>应核验</span><b>40</b><em>现场</em></div>
+            <div class="sv-card sk2"><span>已核验</span><b>27</b><em>+5</em></div>
+            <div class="sv-card sk2"><span>异常</span><b>3</b><em>待登记</em></div>
+            <div class="sv-card sk2"><span>处理中</span><b>6</b><em>本屏待办</em></div>
+          </div>
+          <div class="sv-rows">
+            <div class="sv-row"><b>RC-2609-021</b><span>张* · 计算机学院</span><i class="sv-tag warn">待核验</i></div>
+            <div class="sv-row"><b>RC-2609-022</b><span>李* · 机械学院</span><i class="sv-tag">已核验</i></div>
+            <div class="sv-row"><b>RC-2609-023</b><span>王* · 外国语学院</span><i class="sv-tag">已核验</i></div>
+            <div class="sv-row"><b>RC-2609-024</b><span>赵* · 计算机学院</span><i class="sv-tag">已核验</i></div>
+            <div class="sv-row"><b>RC-2609-025</b><span>陈* · 商学院</span><i class="sv-tag">已核验</i></div>
+            <div class="sv-row"><b>RC-2609-026</b><span>周* · 机械学院</span><i class="sv-tag">已核验</i></div>
+          </div>
+          <div class="sv-path"><b class="pri">扫码</b><b>比证件</b><b>确认报到</b></div>
+          <div class="sv-chips"><em class="sv-chip">证件与本人一致</em><em class="sv-chip">异常单独登记</em></div>
+          <div class="sv-foot"><span>已加载 <b>6</b> 条</span><span>待确认 <b>1</b> 条</span><span>同步 09:05</span><span>第 2 / 4 屏</span></div>
+        </div>
+        <div class="stage-panel sv-app" id="scene-3" data-scene="scene-3" role="tabpanel" aria-labelledby="tab-3" hidden>
+          <div class="sv-crumb">工作台 / 宿舍床位 / 分床入住</div>
+          <div class="sv-acts"><b>刷新</b><b>导出</b><b class="pri">批量处理</b></div>
+          <div class="sv-kpi">
+            <div class="sv-card sk2"><span>应分配</span><b>1047</b><em>含 61 空床</em></div>
+            <div class="sv-card sk2"><span>已分配</span><b>986</b><em>+12</em></div>
+            <div class="sv-card sk2"><span>空床</span><b>61</b><em>可落位</em></div>
+            <div class="sv-card sk2"><span>处理中</span><b>6</b><em>本屏待办</em></div>
+          </div>
+          <div class="sv-rows">
+            <div class="sv-row"><b>B-3-412</b><span>3 号楼四人间 · 计算机学院</span><i class="sv-tag warn">待分配</i></div>
+            <div class="sv-row"><b>B-3-413</b><span>3 号楼四人间 · 计算机学院</span><i class="sv-tag">已分配</i></div>
+            <div class="sv-row"><b>B-5-208</b><span>5 号楼六人间 · 机械学院</span><i class="sv-tag">已分配</i></div>
+            <div class="sv-row"><b>B-5-209</b><span>5 号楼六人间 · 机械学院</span><i class="sv-tag warn">待分配</i></div>
+            <div class="sv-row"><b>B-7-101</b><span>7 号楼四人间 · 商学院</span><i class="sv-tag">已分配</i></div>
+            <div class="sv-row"><b>B-7-102</b><span>7 号楼四人间 · 商学院</span><i class="sv-tag">已分配</i></div>
+          </div>
+          <div class="sv-path"><b class="pri">选学院</b><b>拖床位</b><b>确认入住</b></div>
+          <div class="sv-chips"><em class="sv-chip">房型 / 楼层 / 学院 / 状态四项校验</em></div>
+          <div class="sv-foot"><span>已加载 <b>6</b> 条</span><span>待确认 <b>2</b> 条</span><span>同步 09:30</span><span>第 3 / 4 屏</span></div>
+        </div>
+        <div class="stage-panel sv-app" id="scene-4" data-scene="scene-4" role="tabpanel" aria-labelledby="tab-4" hidden>
+          <div class="sv-crumb">工作台 / AI 接手 / 异常归类</div>
+          <div class="sv-acts"><b>智能体查</b><b>智能体校</b><b class="pri">智能体归类</b></div>
+          <div class="sv-kpi">
+            <div class="sv-card sk2"><span>待归类</span><b>6</b><em>异常单</em></div>
+            <div class="sv-card sk2"><span>已出稿</span><b>5</b><em>草稿</em></div>
+            <div class="sv-card sk2"><span>待确认</span><b>1</b><em>人签核</em></div>
+            <div class="sv-card sk2"><span>处理中</span><b>6</b><em>本屏待办</em></div>
+          </div>
+          <div class="sv-rows">
+            <div class="sv-row"><b>AB-2609-011</b><span>材料缺件 · 材料审核 · 学工处</span><i class="sv-tag">已归口</i></div>
+            <div class="sv-row"><b>AB-2609-012</b><span>缴费未到账 · 缴费与资助 · 财务处</span><i class="sv-tag">已归口</i></div>
+            <div class="sv-row"><b>AB-2609-013</b><span>证件信息不符 · 现场核验 · 学工处</span><i class="sv-tag warn">待确认</i></div>
+            <div class="sv-row"><b>AB-2609-014</b><span>床位冲突 · 分床入住 · 后勤处</span><i class="sv-tag">已归口</i></div>
+            <div class="sv-row"><b>AB-2609-015</b><span>咨询未答复 · 迎新咨询 · 学院</span><i class="sv-tag">已归口</i></div>
+            <div class="sv-row"><b>AB-2609-016</b><span>材料重复上传 · 材料审核 · 学工处</span><i class="sv-tag">已归口</i></div>
+          </div>
+          <div class="sv-path"><b class="pri">智能体查</b><b>智能体校</b><b>智能体归类</b><b>人确认回写</b></div>
+          <div class="sv-chips"><em class="sv-chip">只读不写库</em><em class="sv-chip">确认后才改状态</em></div>
+          <div class="sv-foot"><span>已加载 <b>6</b> 条</span><span>待确认 <b>1</b> 条</span><span>同步 09:47</span><span>第 4 / 4 屏</span></div>
+        </div>
+      </div>
+      <div class="stage-foot">
+        <div class="prog"><i data-prog style="width:0%"></i></div>
+        <span class="stage-count" data-count>场景 1 / 4 · 自动轮播中</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="m-sec m-sec--arch" id="architecture" data-arch>
+  <div class="m-wrap">
+    <div class="m-tabs" role="tablist" aria-label="产品架构">
+      <button class="m-tab on" type="button" role="tab" aria-selected="true" data-arch-tab="arch">功能架构</button>
+      <button class="m-tab" type="button" role="tab" aria-selected="false" data-arch-tab="value">作用价值</button>
+      <button class="m-tab" type="button" role="tab" aria-selected="false" data-arch-tab="flow">业务全流程</button>
+    </div>
+    <div class="m-arch-panel" data-arch-panel="arch">
+      <div class="m-roles">
+        <span>报到新生</span><span>新生辅导员</span><span>报到核验员</span><span>学院迎新负责人</span>
+        <span>财务缴费核验员</span><span>学工处迎新管理员</span><span>后勤宿管员</span>
+      </div>
+      <div class="m-banner">PC/移动一体化：AI 工作台，全面智能化，AI 托管</div>
+      <div class="m-two">
+        <div class="m-arch-card"><b>基础数据</b><div class="m-chips">
+          <span class="arch-chip">学院与专业</span><span class="arch-chip">迎新批次</span><span class="arch-chip">报到环节定义</span><span class="arch-chip">材料类目</span><span class="arch-chip">楼栋与房型</span><span class="arch-chip">课程分类</span><span class="arch-chip">栏目与专题</span><span class="arch-chip">分析主题口径</span>
+        </div></div>
+        <div class="m-arch-card"><b>统计分析</b><div class="m-chips">
+          <span class="arch-chip">迎新总览驾驶舱</span><span class="arch-chip">报到进度看板</span><span class="arch-chip">报到进度与生源分析</span><span class="arch-chip">生源结构分析</span><span class="arch-chip">学习结业统计看板</span><span class="arch-chip">床位使用统计看板</span><span class="arch-chip">床位与学习统计</span><span class="arch-chip">分析主题口径台</span>
+        </div></div>
+      </div>
+      <div class="m-sys-grid">
+        <div class="m-sys"><b class="m-sys-hd">报到办理</b><ul><li>报到单</li><li>报到环节明细</li><li>报到材料</li></ul></div>
+        <div class="m-sys"><b class="m-sys-hd">入学教育</b><ul><li>入学教育课程</li><li>课程章节</li><li>章节测验</li></ul></div>
+        <div class="m-sys"><b class="m-sys-hd">宿舍床位</b><ul><li>宿舍房间</li><li>宿舍床位</li><li>床位分配单</li></ul></div>
+        <div class="m-sys"><b class="m-sys-hd">迎新门户</b><ul><li>迎新门户栏目</li><li>迎新指南条款</li><li>栏目上架记录</li></ul></div>
+        <div class="m-sys"><b class="m-sys-hd">迎新分析</b><ul><li>分析主题</li><li>报到进度统计</li><li>生源结构分析</li></ul></div>
+        <div class="m-sys"><b class="m-sys-hd">新生服务端</b><ul><li>预报到填报单</li><li>绿色通道申请</li><li>材料审核记录</li></ul></div>
+      </div>
+      <div class="m-pf"><b>慧点点智能开发平台</b><div class="m-chips">
+        <span class="arch-chip">表单引擎</span><span class="arch-chip">页面模板</span><span class="arch-chip">流程引擎</span><span class="arch-chip">规则引擎</span><span class="arch-chip">消息引擎</span><span class="arch-chip">报表引擎</span><span class="arch-chip">大屏引擎</span><span class="arch-chip">业务模型</span><span class="arch-chip">集成中心</span><span class="arch-chip">数据中心</span><span class="arch-chip">模型资产</span><span class="arch-chip">页面资产</span><span class="arch-chip">套件资产</span>
+      </div></div>
+      <div class="m-two">
+        <div class="m-pf"><b>AI 工作台</b><div class="m-chips">
+          <span class="arch-chip">伴随式入口</span><span class="arch-chip">源生入口</span><span class="arch-chip">三栏作业</span><span class="arch-chip">四阶段 SOP</span><span class="arch-chip">人机共决</span><span class="arch-chip">会话回放</span><span class="arch-chip">SOP 自定义</span><span class="arch-chip">系统挂接</span>
+        </div></div>
+        <div class="m-pf"><b>AI 中台</b><div class="m-chips">
+          <span class="arch-chip">知识库</span><span class="arch-chip">技能库</span><span class="arch-chip">提示词库</span><span class="arch-chip">MCP 工具库</span><span class="arch-chip">SOP 库</span><span class="arch-chip">四层架构</span><span class="arch-chip">八项机制</span><span class="arch-chip">审批与审计</span>
+        </div></div>
+      </div>
+    </div>
+    <div class="m-arch-panel" data-arch-panel="value" hidden>
+      <div class="m-value">
+        <div><em>01</em><div><b>一单到底</b><span>六个岗位在同一张报到单上交接，状态只有一个。</span></div></div>
+        <div><em>02</em><div><b>差异勾对</b><span>应收与实收并排，差异清零才放行。</span></div></div>
+        <div><em>03</em><div><b>分床有据</b><span>拖床四项校验，冲突当场拒绝。</span></div></div>
+        <div><em>04</em><div><b>口径同源</b><span>四张统计共用分析主题，分母只有一套。</span></div></div>
+        <div><em>05</em><div><b>端上自助</b><span>十九个用户端页面按本人取数，办完可回看。</span></div></div>
+        <div><em>06</em><div><b>上架有闸</b><span>四条硬条件放行，越界项先列待改。</span></div></div>
+        <div><em>07</em><div><b>草稿先行</b><span>十段判断先出草稿，人签字才落库。</span></div></div>
+        <div><em>08</em><div><b>伴随入口</b><span>业务页右下角开抽屉，带页面与身份。</span></div></div>
+        <div><em>09</em><div><b>配置随校</b><span>换校只改批次、类目与数据范围。</span></div></div>
+      </div>
+    </div>
+    <div class="m-arch-panel" data-arch-panel="flow" hidden>
+      <div class="m-flow">
+        <div><em>1</em><div><b>预报到填报</b><span>填信息、传证件，拿到报到码。</span></div></div>
+        <div><em>2</em><div><b>材料审核</b><span>按应收目录逐项比对，退回写原因。</span></div></div>
+        <div><em>3</em><div><b>缴费与资助</b><span>辅导员初审、财务核定，结论回写。</span></div></div>
+        <div><em>4</em><div><b>现场核验</b><span>扫码比对证件与本人，确认报到。</span></div></div>
+        <div><em>5</em><div><b>分床入住</b><span>拖床落位、确认入住，床位联动。</span></div></div>
+        <div><em>6</em><div><b>入学教育</b><span>按章节学习并作答测验，记进度。</span></div></div>
+        <div><em>7</em><div><b>门户公布</b><span>栏目按可见范围上架，脱敏对外。</span></div></div>
+        <div><em>8</em><div><b>统计通报</b><span>主题口径出数，按批次学院通报。</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="m-sec m-sec--feat" id="features">
+  <div class="m-wrap">
+    <div class="m-head"><h2>产品功能：六个子系统与十段判断</h2></div>
+    <div class="m-tabs--grid" role="tablist" aria-label="产品功能">
+      <button class="m-tab on" type="button" role="tab" aria-selected="true" data-feat-tab="f1">报到办理</button>
+      <button class="m-tab" type="button" role="tab" aria-selected="false" data-feat-tab="f2">入学教育</button>
+      <button class="m-tab" type="button" role="tab" aria-selected="false" data-feat-tab="f3">宿舍床位</button>
+      <button class="m-tab" type="button" role="tab" aria-selected="false" data-feat-tab="f4">迎新门户</button>
+      <button class="m-tab" type="button" role="tab" aria-selected="false" data-feat-tab="f5">迎新分析</button>
+      <button class="m-tab" type="button" role="tab" aria-selected="false" data-feat-tab="f6">新生服务端</button>
+      <button class="m-tab" type="button" role="tab" aria-selected="false" data-feat-tab="f7">AI 智能体</button>
+    </div>
+    <div class="m-feat-panel" data-feat-panel="f1">
+      <div class="m-feat-intro"><h3>把报到单、材料与客服收在一处</h3><p>预报到填单、材料审核、现场核验到咨询派单收在同一条链上；五个环节逐环回写，谁改的、什么时候改的都留痕。</p></div>
+      <div class="m-cards4">
+        <article class="m-card4"><h4>报到台账</h4><p>按学院批次筛待办</p><div class="shot"><b>报到台账</b><em>PR-2609-0837 · 张* · 待补正</em><em>已报到 27 / 40</em><em>六学院 · 批次 2026A</em></div></article>
+        <article class="m-card4"><h4>环节进度</h4><p>五道环节逐环回写</p><div class="shot"><b>环节回写</b><em>环节 5 · 过 3 · 待 2</em><em>平均在办 6 分钟</em><em>卡在核验环节</em></div></article>
+        <article class="m-card4"><h4>材料勾对</h4><p>应收实收并排比</p><div class="shot"><b>应收 vs 实收</b><em>应收 5 类 · 实收 3 类</em><em>差异 2 项 · 待补</em><em>差异清零才放行</em></div></article>
+        <article class="m-card4"><h4>咨询派单</h4><p>五类问题按岗派</p><div class="shot"><b>咨询派单</b><em>今日咨询 12 条</em><em>已派 9 条 · 待派 3</em><em>五类问题按岗派</em></div></article>
+      </div>
+    </div>
+    <div class="m-feat-panel" data-feat-panel="f2" hidden>
+      <div class="m-feat-intro"><h3>课程、章节、测验三级成链</h3><p>课程编排定章序与学时，章节测验配题型与分值；上架前四条硬条件逐条校验，学习进度按人按章结算业。</p></div>
+      <div class="m-cards4">
+        <article class="m-card4"><h4>课程编排</h4><p>章序学时拖拽排</p><div class="shot-chart"><b>章节学时</b><div class="bars"><i style="height:88%"></i><i style="height:62%"></i><i style="height:44%"></i></div><em>五章 · 学时 2/2/3/2/2</em></div></article>
+        <article class="m-card4"><h4>测验配置</h4><p>答案分值与题型</p><div class="shot-chart"><b>题型与分值</b><div class="bars"><i style="height:72%"></i><i style="height:56%"></i><i style="height:90%"></i></div><em>题型 4 类 · 分值 100</em></div></article>
+        <article class="m-card4"><h4>上架四检</h4><p>四条硬条件放行</p><div class="shot-chart"><b>四条硬条件</b><div class="bars"><i style="height:60%"></i><i style="height:78%"></i><i style="height:92%"></i></div><em>过 4 / 4 · 越界 0 项</em></div></article>
+        <article class="m-card4"><h4>学习进度</h4><p>按人按章看结业</p><div class="shot-chart"><b>结业漏斗</b><div class="bars"><i style="height:96%"></i><i style="height:64%"></i><i style="height:36%"></i></div><em>完成 40 → 结业 18</em></div></article>
+      </div>
+    </div>
+    <div class="m-feat-panel" data-feat-panel="f3" hidden>
+      <div class="m-feat-intro"><h3>房源到床位，推拉两个方向</h3><p>楼栋、楼层、房间三级台账，床位状态分空闲、已分、已入住；分床拖拽四项校验，换宿先给可用性结论再落单。</p></div>
+      <div class="m-cards4">
+        <article class="m-card4"><h4>房源台账</h4><p>楼栋楼层房间三级</p><div class="shot"><b>房源三级</b><em>3 栋 · 12 层 · 96 间</em><em>房型 3 类</em><em>床位 1047 张</em></div></article>
+        <article class="m-card4"><h4>床位状态</h4><p>空闲已分已入住</p><div class="shot"><b>床位状态</b><em>空闲 61 · 已分 986</em><em>已入住 412</em><em>1047 与 986 + 61 对平</em></div></article>
+        <article class="m-card4"><h4>拖拽分床</h4><p>四项校验落位</p><div class="shot"><b>四项校验</b><em>房型 / 楼层 / 学院 / 状态</em><em>冲突 1 单当场拒绝</em><em>落位 6 单</em></div></article>
+        <article class="m-card4"><h4>换宿核查</h4><p>冲突先给调宿案</p><div class="shot"><b>换宿核查</b><em>调宿 1 单 · 待审 1</em><em>冲突先给调宿方案</em><em>床位联动回写</em></div></article>
+      </div>
+    </div>
+    <div class="m-feat-panel" data-feat-panel="f4" hidden>
+      <div class="m-feat-intro"><h3>配置、内容、公布三步留痕</h3><p>栏目按受众定可见范围，指南条款带编号可引用；上架留痕记谁改谁公布，游客首页脱敏后对外。</p></div>
+      <div class="m-cards4">
+        <article class="m-card4"><h4>栏目配置</h4><p>按受众定可见范围</p><div class="faux-visual"><b>栏目与受众</b><div class="fv"><i></i><span>校内可见 6 栏</span></div><div class="fv"><i></i><span>游客可见 5 栏</span></div><div class="fv"><i></i><span>定向受众 3 类</span></div></div></article>
+        <article class="m-card4"><h4>指南条款</h4><p>编号可引用</p><div class="faux-visual"><b>指南条款</b><div class="fv"><i></i><span>条款 24 条</span></div><div class="fv"><i></i><span>编号可被引用</span></div><div class="fv"><i></i><span>改版逐条留痕</span></div></div></article>
+        <article class="m-card4"><h4>上架留痕</h4><p>谁改谁公布</p><div class="faux-visual"><b>上架留痕</b><div class="fv"><i></i><span>谁改谁公布</span></div><div class="fv"><i></i><span>公布 4 次 · 回滚 1 次</span></div><div class="fv"><i></i><span>四条硬条件放行</span></div></div></article>
+        <article class="m-card4"><h4>游客首页</h4><p>脱敏后对外</p><div class="faux-visual"><b>游客首页</b><div class="fv"><i></i><span>未登录可读</span></div><div class="fv"><i></i><span>姓名与证件脱敏</span></div><div class="fv"><i></i><span>5 个栏目对外</span></div></div></article>
+      </div>
+    </div>
+    <div class="m-feat-panel" data-feat-panel="f5" hidden>
+      <div class="m-feat-intro"><h3>一套口径出四张统计</h3><p>分析主题先定分母、时间窗与维度，四张统计共用一套口径；看板按批次与学院下钻，越限项转督办。</p></div>
+      <div class="m-cards4">
+        <article class="m-card4"><h4>主题口径</h4><p>分母时间窗维度</p><div class="shot-chart"><b>一套口径</b><div class="bars"><i style="height:70%"></i><i style="height:84%"></i><i style="height:58%"></i></div><em>分母 1 套 · 维度 4 个</em></div></article>
+        <article class="m-card4"><h4>进度看板</h4><p>批次学院下钻</p><div class="shot-chart"><b>报到率</b><div class="bars"><i style="height:92%"></i><i style="height:76%"></i><i style="height:52%"></i></div><em>67.5% · 最慢学院 52%</em></div></article>
+        <article class="m-card4"><h4>生源结构</h4><p>省份中学分布</p><div class="shot-chart"><b>生源分布</b><div class="bars"><i style="height:88%"></i><i style="height:64%"></i><i style="height:40%"></i></div><em>40 人 · 六省 · 12 所中学</em></div></article>
+        <article class="m-card4"><h4>床位学习</h4><p>越限转督办</p><div class="shot-chart"><b>越限督办</b><div class="bars"><i style="height:94%"></i><i style="height:60%"></i><i style="height:34%"></i></div><em>床位 93.7% · 结业 45%</em></div></article>
+      </div>
+    </div>
+    <div class="m-feat-panel" data-feat-panel="f6" hidden>
+      <div class="m-feat-intro"><h3>十九个页面按本人取数</h3><p>我的报到、我的审核、我的入学教育、我的宿舍四组入口，数据范围只到本人；办完可回看结果，客服入口同页可达。</p></div>
+      <div class="m-cards4">
+        <article class="m-card4"><h4>我的报到</h4><p>填报补正看结果</p><div class="shot"><b>我的报到</b><em>材料 3/5 · 待补 2 项</em><em>报到码已发</em><em>办完可回看</em></div></article>
+        <article class="m-card4"><h4>我的审核</h4><p>待审队列逐条签</p><div class="shot"><b>我的审核</b><em>待审 6 条 · 超期 2 条</em><em>逐条签核留意见</em><em>退回必写原因</em></div></article>
+        <article class="m-card4"><h4>我的教育</h4><p>章节测验结业</p><div class="shot"><b>我的教育</b><em>已学 3 章 · 测验 2 次</em><em>结业待结算</em><em>进度按章回写</em></div></article>
+        <article class="m-card4"><h4>我的宿舍</h4><p>床位与入住确认</p><div class="shot"><b>我的宿舍</b><em>床位 B-3-412</em><em>入住待确认</em><em>换宿可申请</em></div></article>
+      </div>
+    </div>
+    <div class="m-feat-panel" data-feat-panel="f7" hidden>
+      <div class="m-feat-intro"><h3>十段判断先出稿，人签核</h3><p>十个只读智能体挂在材料、床位、门户与分析页上，取当前单号与身份；只给候选与依据，不写字段、不改状态。</p></div>
+      <div class="m-cards4">
+        <article class="m-card4"><h4>材料核验</h4><p>缺件与退回原因</p><div class="faux-visual"><b>材料核验</b><div class="fv"><i></i><span>异常单 6 条</span></div><div class="fv"><i></i><span>缺件 2 条 · 附退回原因</span></div><div class="fv"><i></i><span>依据指到条款编号</span></div></div></article>
+        <article class="m-card4"><h4>异常归类</h4><p>责任岗位与清单</p><div class="faux-visual"><b>异常归类</b><div class="fv"><i></i><span>归口 1 个责任岗位</span></div><div class="fv"><i></i><span>草稿 5 条</span></div><div class="fv"><i></i><span>只读不写库</span></div></div></article>
+        <article class="m-card4"><h4>口径核对</h4><p>比对分母与维度</p><div class="faux-visual"><b>口径核对</b><div class="fv"><i></i><span>分母 1 套 · 维度 4 个</span></div><div class="fv"><i></i><span>差异 1 处待人工判</span></div><div class="fv"><i></i><span>取不到数转人工</span></div></div></article>
+        <article class="m-card4"><h4>人审签核</h4><p>确认后才写库</p><div class="faux-visual"><b>人审签核</b><div class="fv"><i></i><span>待确认 1 条</span></div><div class="fv"><i></i><span>人点确认才回写</span></div><div class="fv"><i></i><span>全程留痕可回放</span></div></div></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="m-sec m-sec--hl" id="highlights">
+  <div class="m-wrap">
+    <div class="m-head"><h2>产品优势</h2></div>
+    <div class="m-tabs--2" role="tablist" aria-label="产品优势">
+      <button class="m-tab on" type="button" role="tab" aria-selected="true" data-hl-tab="h1">智能自动</button>
+      <button class="m-tab" type="button" role="tab" aria-selected="false" data-hl-tab="h2">智能整合</button>
+      <button class="m-tab" type="button" role="tab" aria-selected="false" data-hl-tab="h3">灵活强大</button>
+      <button class="m-tab" type="button" role="tab" aria-selected="false" data-hl-tab="h4">双交付</button>
+    </div>
+    <div class="m-hl-panel" data-hl-panel="h1">
+      <div class="m-hl">
+        <p class="hl-desc">基于 AI 工作台（可二次开发）与 AI 中台设计开发的 SOP 嵌入系统，材料核验、异常归类、口径核对按 SOP 走完，AI 全自动托管到待确认。</p>
+        <ul class="hl-points"><li>十段判断先出草稿，附口径与条款</li><li>查材料、对床位、归类异常交给 AI</li><li>写库前必须人点确认</li></ul>
+        <div class="hl-metric"><span>关键指标</span><b>10 个只读智能体</b></div>
+      </div>
+    </div>
+    <div class="m-hl-panel" data-hl-panel="h2" hidden>
+      <div class="m-hl">
+        <p class="hl-desc">基于 AI 中台（可二次开发），伴随式 AI 直接嵌入迎新页面：知识库、Skill 技能库、连接器与智能体集群，在业务现场就地开工。</p>
+        <ul class="hl-points"><li>知识库存材料类目与流程口径</li><li>技能库沉淀分床与退回复核方法</li><li>MCP 工具接招生、学籍与缴费</li></ul>
+        <div class="hl-metric"><span>关键指标</span><b>10 个伴随触点</b></div>
+      </div>
+    </div>
+    <div class="m-hl-panel" data-hl-panel="h3" hidden>
+      <div class="m-hl">
+        <p class="hl-desc">基于慧点点智能开发平台（HDD），十大引擎把表单、流程、规则、报表与集成全覆盖；加字段、改口径用自然语言对话即可，当天生效。</p>
+        <ul class="hl-points"><li>表单与流程引擎撑起报到单流转</li><li>规则引擎管材料必交与床位四项</li><li>对话即改：加类目不动代码</li></ul>
+        <div class="hl-metric"><span>关键指标</span><b>6 个子系统 29 个模块</b></div>
+      </div>
+    </div>
+    <div class="m-hl-panel" data-hl-panel="h4" hidden>
+      <div class="m-hl">
+        <p class="hl-desc">交付一套能用的迎新系统，同时交付可自建的智能化底座：需求、设计、开发、运维到客服，都能在平台上自己往下走。</p>
+        <ul class="hl-points"><li>业务系统交付即可用</li><li>模型、页面、智能体都能自己加</li><li>鱼与渔兼得，扩展不依赖原厂</li></ul>
+        <div class="hl-metric"><span>关键指标</span><b>92 个页面</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="m-sec m-sec--cases" id="cases">
+  <div class="m-wrap">
+    <div class="m-head"><h2>客户案例</h2></div>
+    <div class="m-chips-row" role="tablist" aria-label="客户案例">
+      <button class="m-case-tab on" type="button" role="tab" aria-selected="true" data-case-tab="c1">本科院校 · 万人规模</button>
+      <button class="m-case-tab" type="button" role="tab" aria-selected="false" data-case-tab="c2">高职院校 · 五千人</button>
+      <button class="m-case-tab" type="button" role="tab" aria-selected="false" data-case-tab="c3">独立学院 · 三千人</button>
+    </div>
+    <div class="m-case" data-case-panel="c1">
+      <dl>
+        <div class="cs"><dt>画像</dt><dd>本科院校 / 校级 · 万人规模 · 学工处迎新管理员</dd></div>
+        <div class="cs"><dt>场景</dt><dd>多校区同时报到，六个岗位各自对表，每天要按屏对平。</dd></div>
+        <div class="cs"><dt>做法</dt><dd>先定五道环节与七个报到状态，再按学院配数据范围。</dd></div>
+        <div class="cs result"><dt>成效</dt><dd>每天按屏对平，异常可追到环节。</dd></div>
+        <div class="cs"><dt>复制</dt><dd>换校区只改学院与批次字典。</dd></div>
+      </dl>
+    </div>
+    <div class="m-case" data-case-panel="c2" hidden>
+      <dl>
+        <div class="cs"><dt>画像</dt><dd>高职院校 / 院系级 · 五千人规模 · 学院迎新负责人</dd></div>
+        <div class="cs"><dt>场景</dt><dd>材料缺件多，新生反复补传，报到点经常返工。</dd></div>
+        <div class="cs"><dt>做法</dt><dd>应收目录按五类收口，退回原因必填，差异清零才批量通过。</dd></div>
+        <div class="cs result"><dt>成效</dt><dd>补正要求一次说清，报到点少返工。</dd></div>
+        <div class="cs"><dt>复制</dt><dd>换专业只改必交标记。</dd></div>
+      </dl>
+    </div>
+    <div class="m-case" data-case-panel="c3" hidden>
+      <dl>
+        <div class="cs"><dt>画像</dt><dd>多校区独立学院 · 三千人规模 · 后勤宿管员</dd></div>
+        <div class="cs"><dt>场景</dt><dd>分床靠表格，冲突到现场才发现，临时调宿多。</dd></div>
+        <div class="cs"><dt>做法</dt><dd>拖床落位先校验房型、楼层、学院与床位状态四项。</dd></div>
+        <div class="cs result"><dt>成效</dt><dd>冲突在屏上被拒，现场少调宿。</dd></div>
+        <div class="cs"><dt>复制</dt><dd>换楼栋只改房源台账。</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="m-sec m-sec--faq" id="faq">
+  <div class="m-wrap">
+    <div class="m-head"><h2>常见咨询</h2><p>迎新季最常被问到的五个问题。</p></div>
+    <div class="m-faq">
+      <details class="faq-item" name="faq"><summary>学院说已报到，现场怎么说没核验？</summary><p>两处各记一份表。报到单只认一个状态，环节没过就停在对应环节。</p></details>
+      <details class="faq-item" name="faq"><summary>材料退回后，新生知道要补什么吗？</summary><p>退回原因必填，补正要求随单推到新生端，补传后回材料审核中。</p></details>
+      <details class="faq-item" name="faq"><summary>绿色通道为什么要两次核定？</summary><p>辅导员初审资格，财务核定资助方式与缓缴期限，结论回写缴费环节。</p></details>
+      <details class="faq-item" name="faq"><summary>智能体会不会直接改报到状态？</summary><p>不会。十个智能体只出草稿，核验、处置与答复都由岗位确认后写库。</p></details>
+      <details class="faq-item" name="faq"><summary>换一所学校部署要改多少？</summary><p>改批次、环节时间窗、材料类目、数据范围与角色授权，模块结构不动。</p></details>
+    </div>
+  </div>
+</section>
+
+<footer class="foot m-foot" id="foot">
+  <p>北京苏柏亚科技有限公司</p>
+  <p><a href="https://beian.mps.gov.cn/" target="_blank" rel="noopener noreferrer">京公网安备 11011502006198号</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备14033798号</a></p>
+  <p>010-60935298 · 4006630810</p>
+</footer>
+
+<nav class="m-tabbar" aria-label="底部导航">
+  <a class="on" href="#top"><i aria-hidden="true"></i>首页</a>
+  <a href="#features"><i aria-hidden="true"></i>产品</a>
+  <a href="#architecture"><i aria-hidden="true"></i>方案</a>
+  <button type="button" data-apply><i aria-hidden="true"></i>我的</button>
+</nav>
+
+<div class="apply-mask" id="applyMask" hidden>
+  <div class="apply" role="dialog" aria-modal="true" aria-labelledby="applyTitle">
+    <div class="apply-hd"><b id="applyTitle">申请体验</b><button class="apply-x" type="button" data-apply-close aria-label="关闭">×</button></div>
+    <form id="applyForm" novalidate>
+      <label>姓名<input name="name" type="text" autocomplete="name" placeholder="请输入姓名"></label>
+      <label>手机号<input name="mobile" type="tel" autocomplete="tel" inputmode="numeric" placeholder="请输入手机号"></label>
+      <label>公司名称<input name="company" type="text" autocomplete="organization" placeholder="请输入公司名称"></label>
+      <label>所属行业<select name="industry">
+        <option value="">请选择</option>
+        <option value="本科院校">本科院校</option>
+        <option value="高职院校">高职院校</option>
+        <option value="独立学院">独立学院</option>
+        <option value="教育集团">教育集团</option>
+        <option value="其他">其他</option>
+      </select></label>
+      <label>企业规模<select name="scale">
+        <option value="">请选择</option>
+        <option value="5000 人以下">5000 人以下</option>
+        <option value="5000~1 万人">5000~1 万人</option>
+        <option value="1~2 万人">1~2 万人</option>
+        <option value="2 万人以上">2 万人以上</option>
+      </select></label>
+      <label>业务场景与需求<textarea name="summary" rows="3" placeholder="在校生规模、校区数、迎新批次与报到点数量"></textarea></label>
+      <button class="m-btn m-btn--pri m-btn--full" type="submit">提交申请</button>
+      <p class="apply-tip" id="applyTip" role="status"></p>
+    </form>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var d = document;
+  var reduce = false;
+  try { reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (err) { reduce = false; }
+  function each(list, fn) { Array.prototype.forEach.call(list, fn); }
+  function q(sel) { return d.querySelector(sel); }
+  function qa(sel) { return d.querySelectorAll(sel); }
+
+  var drawer = q('#drawer'), mask = q('#drawerMask'), navBtn = q('#navBtn');
+  function setDrawer(open) {
+    if (!drawer) { return; }
+    if (open) { drawer.classList.add('open'); } else { drawer.classList.remove('open'); }
+    if (mask) { if (open) { mask.classList.add('open'); } else { mask.classList.remove('open'); } }
+    if (open) { d.body.classList.add('lock'); } else { d.body.classList.remove('lock'); }
+    if (navBtn) { navBtn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+    drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+  }
+  if (navBtn) { navBtn.addEventListener('click', function () { setDrawer(!drawer.classList.contains('open')); }); }
+  if (mask) { mask.addEventListener('click', function () { setDrawer(false); }); }
+  each(qa('[data-drawer-close]'), function (btn) { btn.addEventListener('click', function () { setDrawer(false); }); });
+  each(qa('.drawer-nav a'), function (link) { link.addEventListener('click', function () { setDrawer(false); }); });
+
+  var typeEl = q('[data-type]');
+  if (typeEl) {
+    var lineEl = typeEl.querySelector('span');
+    var lines = ['一张报到单过六道岗', '十九个用户端页面自助办', '十段判断先出草稿'];
+    if (reduce) {
+      if (lineEl) { lineEl.textContent = lines[0]; }
+    } else {
+      var lineIndex = 0, charIndex = 0, hold = 0;
+      setInterval(function () {
+        if (!lineEl) { return; }
+        var text = lines[lineIndex];
+        if (hold > 0) { hold = hold - 1; return; }
+        if (charIndex <= text.length) { lineEl.textContent = text.slice(0, charIndex); charIndex = charIndex + 1; }
+        else { hold = 12; charIndex = 0; lineIndex = (lineIndex + 1) % lines.length; }
+      }, 110);
+    }
+  }
+
+  each(qa('[data-wbtab]'), function (btn) {
+    btn.addEventListener('click', function () {
+      var id = btn.getAttribute('data-wbtab');
+      each(qa('[data-wbtab]'), function (other) {
+        var on = other === btn;
+        if (on) { other.classList.add('on'); } else { other.classList.remove('on'); }
+        other.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      each(qa('[data-wbscreen]'), function (panel) {
+        if (panel.getAttribute('data-wbscreen') === id) { panel.removeAttribute('hidden'); }
+        else { panel.setAttribute('hidden', ''); }
+      });
+    });
+  });
+
+  var stageTabs = qa('.stage-tab');
+  var stagePanels = qa('.stage-panel');
+  var stageUrl = q('[data-url]');
+  var stageCount = q('[data-count]');
+  var progBar = q('[data-prog]');
+  var playBtn = q('#playBtn');
+  var stageFrame = q('#stageFrame');
+  var cur = 0, playing = !reduce, prog = 0;
+  function paintPlay() {
+    if (!playBtn) { return; }
+    playBtn.textContent = playing ? '暂停' : '继续';
+    playBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    playBtn.setAttribute('aria-label', playing ? '暂停自动轮播' : '继续自动轮播');
+  }
+  function paintCount() {
+    if (!stageCount) { return; }
+    stageCount.textContent = '场景 ' + (cur + 1) + ' / ' + stagePanels.length + ' · ' + (playing ? '自动轮播中' : '已暂停');
+  }
+  function showScene(i) {
+    cur = i;
+    each(stageTabs, function (tab, k) {
+      if (k === i) { tab.classList.add('on'); tab.setAttribute('aria-selected', 'true'); }
+      else { tab.classList.remove('on'); tab.setAttribute('aria-selected', 'false'); }
+    });
+    each(stagePanels, function (panel, k) {
+      if (k === i) { panel.removeAttribute('hidden'); } else { panel.setAttribute('hidden', ''); }
+    });
+    if (stageUrl) { stageUrl.textContent = 'demo.6beil8.local/scene-' + (i + 1); }
+    prog = 0;
+    if (progBar) { progBar.style.width = '0%'; }
+    paintCount();
+  }
+  if (stagePanels.length) {
+    paintPlay();
+    showScene(0);
+    if (!reduce) {
+      setInterval(function () {
+        if (!playing || d.hidden) { return; }
+        showScene((cur + 1) % stagePanels.length);
+      }, 6000);
+      setInterval(function () {
+        if (!playing || d.hidden) { return; }
+        prog = prog + 100 / 60;
+        if (prog > 100) { prog = 100; }
+        if (progBar) { progBar.style.width = prog.toFixed(1) + '%'; }
+      }, 100);
+    }
+    each(stageTabs, function (tab, k) {
+      tab.addEventListener('click', function () {
+        playing = false;
+        paintPlay();
+        showScene(k);
+      });
+    });
+    if (playBtn) {
+      playBtn.addEventListener('click', function () { playing = !playing; paintPlay(); paintCount(); });
+    }
+    var replay = q('[data-replay]');
+    if (replay) { replay.addEventListener('click', function () { playing = true; paintPlay(); showScene(0); }); }
+    var full = q('[data-full]');
+    if (full && stageFrame) {
+      full.addEventListener('click', function () {
+        if (stageFrame.classList.contains('stage-frame--full')) {
+          stageFrame.classList.remove('stage-frame--full');
+          full.textContent = '放大';
+        } else {
+          stageFrame.classList.add('stage-frame--full');
+          full.textContent = '还原';
+        }
+      });
+    }
+    d.addEventListener('visibilitychange', function () {
+      if (d.hidden && playing) { playing = false; paintPlay(); paintCount(); }
+    });
+  }
+
+  function bindTabs(btnAttr, panelAttr) {
+    var btns = qa('[' + btnAttr + ']');
+    var panels = qa('[' + panelAttr + ']');
+    each(btns, function (btn) {
+      btn.addEventListener('click', function () {
+        var id = btn.getAttribute(btnAttr);
+        each(btns, function (other) {
+          var on = other === btn;
+          if (on) { other.classList.add('on'); } else { other.classList.remove('on'); }
+          other.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        each(panels, function (panel) {
+          if (panel.getAttribute(panelAttr) === id) { panel.removeAttribute('hidden'); }
+          else { panel.setAttribute('hidden', ''); }
+        });
+      });
+    });
+  }
+  bindTabs('data-arch-tab', 'data-arch-panel');
+  bindTabs('data-feat-tab', 'data-feat-panel');
+  bindTabs('data-hl-tab', 'data-hl-panel');
+  bindTabs('data-case-tab', 'data-case-panel');
+
+  var faqs = qa('.faq-item');
+  each(faqs, function (item) {
+    item.addEventListener('toggle', function () {
+      if (!item.open) { return; }
+      each(faqs, function (other) { if (other !== item) { other.open = false; } });
+    });
+  });
+
+  var applyMask = q('#applyMask');
+  var applyForm = q('#applyForm');
+  var applyTip = q('#applyTip');
+  var ENDPOINT = 'http://sopia.cc/prod-api/api/lc/data-service/visitor_lc_sqsy_submit';
+  var FAIL_TEXT = '提交失败，请稍后重试或致电 010-60935298 / 4006630810';
+  var OK_TEXT = '您的申请已提交，工作人员会尽快和您联系';
+  function tip(text, cls) {
+    if (!applyTip) { return; }
+    applyTip.textContent = text;
+    applyTip.className = 'apply-tip' + (cls ? ' ' + cls : '');
+  }
+  function openApply() {
+    if (!applyMask) { return; }
+    applyMask.removeAttribute('hidden');
+    d.body.classList.add('lock');
+    var first = applyForm ? applyForm.querySelector('input') : null;
+    if (first) { setTimeout(function () { first.focus(); }, 60); }
+  }
+  function closeApply() {
+    if (!applyMask) { return; }
+    applyMask.setAttribute('hidden', '');
+    d.body.classList.remove('lock');
+  }
+  each(qa('[data-apply]'), function (btn) { btn.addEventListener('click', openApply); });
+  each(qa('[data-apply-close]'), function (btn) { btn.addEventListener('click', closeApply); });
+  if (applyMask) {
+    applyMask.addEventListener('click', function (event) { if (event.target === applyMask) { closeApply(); } });
+  }
+  if (applyForm) {
+    applyForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      function field(name) {
+        var el = applyForm.elements[name];
+        return el && el.value ? String(el.value).trim() : '';
+      }
+      var payload = {
+        name: field('name'), mobile: field('mobile'), company: field('company'),
+        industry: field('industry'), scale: field('scale'), summary: field('summary')
+      };
+      if (!payload.name || !payload.mobile || !payload.company) { tip('请填写姓名、手机号与公司名称', 'err'); return; }
+      if (!/^1\d{10}$/.test(payload.mobile)) { tip('请填写 11 位手机号', 'err'); return; }
+      payload.summary = '【高校迎新管理系统】' + payload.summary;
+      tip('正在提交…', '');
+      fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-App-Id': 'kxltki' },
+        body: JSON.stringify(payload)
+      }).then(function (response) {
+        return response.json();
+      }).then(function (result) {
+        if (result && result.code === 200) { tip(OK_TEXT, 'ok'); applyForm.reset(); }
+        else { tip(FAIL_TEXT, 'err'); }
+      }).catch(function () {
+        tip(FAIL_TEXT, 'err');
+      });
+    });
+  }
+})();
+</script>
+<script async src="https://js.users.51.la/21236331.js"></script>
+</body>
+</html>

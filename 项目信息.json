@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "1.1",
+  "systemName": "高校迎新管理系统",
+  "systemKey": "6beil8",
+  "appId": "385448067178041344",
+  "projectName": "高校迎新管理系统",
+  "projectUrl": "https://gitee.com/ccunc-hdd/6beil8",
+  "repoUrl": "https://gitee.com/ccunc-hdd/6beil8.git",
+  "sourceProject": "https://gitee.com/ccunc-hdd/AIcode",
+  "sourceProjectUrl": "https://gitee.com/ccunc-hdd/AIcode",
+  "sourceBranch": "dev",
+  "defaultBranch": "master",
+  "branch": "master",
+  "projectFolder": "6beil8",
+  "version": "1.0.0",
+  "license": "MIT",
+  "licenseFile": "LICENSE",
+  "releaseTime": "2026-12-11 19:17:43",
+  "provider": "北京苏柏亚科技有限公司",
+  "industry": "教育培训 / 高等教育学生事务（迎新与报到）",
+  "summary": "AI 高校迎新系统：报到单、入学教育课程与宿舍床位三件主产品收在一条链上，六个子系统 29 个模块、10 个只读智能体先出草稿由岗位签字。",
+  "description": "高校迎新管理系统：面向多校区高校迎新季的报到与入学一体化系统，覆盖报到办理、入学教育、宿舍床位、迎新门户、迎新分析与新生服务端 6 个子系统、29 个模块，以一张报到单贯通预报到、材料核验、现场核验、入住与缓报退档；统计口径统一、用户端按本人取数、10 个只读智能体辅助判断。基于慧点点低代码底座 + DSH + OCTOP。本仓库只含应用包，需与 ccunc-hdd/AIcode 的 dev 分支合并后运行。产品页：http://sopia.cc/libs/6beil8/index.html",
+  "credentials": {
+    "sanitized": true,
+    "report": "凭证清理报告.json",
+    "placeholders": {
+      "apiKey": "MOCK_API_KEY_PLACEHOLDER",
+      "dbPassword": "MOCK_DB_PASSWORD_PLACEHOLDER",
+      "shareToken": "MOCK_SHARE_TOKEN_PLACEHOLDER",
+      "userPassword": "MOCK_USER_PASSWORD_PLACEHOLDER",
+      "adminPassword": "admin123（内置管理员 admin 的 BCrypt 初始口令，首次登录后必须修改）",
+      "initPassword": "MOCK_INIT_PASSWORD_PLACEHOLDER",
+      "mcpSecret": "MOCK_MCP_SECRET_PLACEHOLDER",
+      "smsAccount": "MOCK_SMS_ACCOUNT",
+      "smsPassword": "MOCK_SMS_PASSWORD",
+      "credential": "MOCK_CREDENTIAL_PLACEHOLDER"
+    },
+    "note": "MOCK_*（含短信平台账号/密码）均为模拟占位符，不是真实可用凭证；唯一例外是内置管理员 admin，其口令固定为 admin123 的 BCrypt 哈希（可登录，首次登录后必须修改）；SQL 中占位符附近已加注释，部署时必须替换为真实配置。"
+  },
+  "database": {
+    "file": "database/6beil8.sql",
+    "databaseName": "db_6beil8",
+    "charset": "utf8mb4"
+  },
+  "frontend": {
+    "modules": "frontend/modules/6beil8",
+    "landing": "frontend/landing/6beil8"
+  },
+  "urls": {
+    "company": "http://www.ccunc.com/",
+    "project": "https://gitee.com/ccunc-hdd/6beil8",
+    "landingPc": "http://sopia.cc/libs/6beil8/index.html",
+    "landingMobile": "http://sopia.cc/libs/6beil8/index_m.html",
+    "appMarket": "http://sopia.cc/app/kxltki/portal/dynamic/lc_yysc/visitor-yysc",
+    "suiteMarket": "http://sopia.cc/app/kxltki/portal/dynamic/lc_tjsc/visitor-tjsc",
+    "sourceProject": "https://gitee.com/ccunc-hdd/AIcode",
+    "repo": "https://gitee.com/ccunc-hdd/6beil8.git"
+  },
+  "deployment": {
+    "requires": [
+      "AIcode 开源平台 dev 分支源码",
+      "本应用项目 6beil8"
+    ],
+    "mergeCommand": "git checkout dev && git remote add app https://gitee.com/ccunc-hdd/6beil8.git && git fetch app && git read-tree --prefix=6beil8/ -u app/master",
+    "importCommand": "mysql -u root -p db_6beil8 < 6beil8/database/6beil8.sql",
+    "frontendCopy": "cp -r 6beil8/frontend/modules/6beil8 huidiandian-ui/public/modules/"
+  }
+}
