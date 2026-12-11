@@ -23,7 +23,7 @@
     "modulesFileCount": 837,
     "modulesTreeSha256": "52838c7b1d3f3539accbc8013c7e0a785f14331da9ce1bbb7e9c4778d49b1aef"
   },
-  "generatedAt": "2026-12-11T19:17:44+0800",
+  "generatedAt": "2026-12-11T19:24:02+0800",
   "files": [
     {
       "path": "LICENSE",
@@ -4322,8 +4322,8 @@
     },
     {
       "path": "package/6beil8-app.zip",
-      "sizeBytes": 10908705,
-      "sha256": "1d101b74b75351515226e5016e07aba5d923f595e25161a9c72cdf7047bcc8d8"
+      "sizeBytes": 21034168,
+      "sha256": "53d94ab8a32ad09b4130d07dbdea8308b15c6cc83f60c552dc038b38b87f896a"
     },
     {
       "path": "screenshots/01-bd-material-check.jpg",
@@ -4392,13 +4392,13 @@
     },
     {
       "path": "部署说明.md",
-      "sizeBytes": 4445,
-      "sha256": "0f4827906fa15cccbd33b255ca232582e8deccfa4a3198b96ffad138a49c7b55"
+      "sizeBytes": 4466,
+      "sha256": "a563e736e73a3b0fca868760d61a9aba4ad23d5029c9432f0ac93be1deb4ab82"
     },
     {
       "path": "项目信息.json",
       "sizeBytes": 3729,
-      "sha256": "6bd46649d25c839a335a00eb359ba38b5a305af4262488e43061c17ed3f4ca5e"
+      "sha256": "669ba1a477f162c760611c16de9acb987368a3576d88f44e818f2be54d9b7d9c"
     }
   ]
 }
